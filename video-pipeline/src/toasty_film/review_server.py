@@ -185,7 +185,10 @@ def create_app(
                     f"Building NVENC proxies on {cfg.nvme_scratch} & running Gemini video pass "
                     f"(this takes a few minutes — safe to let run)..."
                 )
-                draft = analyze_match_folder(folder, ctx, cfg)
+                def _on_progress(msg: str) -> None:
+                    jobs[job_id]["message"] = msg
+
+                draft = analyze_match_folder(folder, ctx, cfg, progress_cb=_on_progress)
                 flagged = sum(1 for e in draft.events if e.needs_review)
                 jobs[job_id]["state"] = "done"
                 jobs[job_id]["message"] = (

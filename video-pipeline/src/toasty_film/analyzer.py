@@ -131,11 +131,23 @@ def deduplicate_seam_events(events: list[MatchEvent], seam_window_sec: float = 4
     return deduped
 
 
+def _is_retryable_or_fallback_error(err: Exception) -> tuple[bool, bool]:
+    """Returns (should_retry_same_model, should_try_fallback_model)."""
+    msg = str(err).upper()
+    if any(k in msg for k in ("503", "UNAVAILABLE", "HIGH DEMAND", "OVERLOADED", "429", "RESOURCE_EXHAUSTED", "500", "INTERNAL")):
+        return True, True
+    if any(k in msg for k in ("404", "NOT_FOUND", "NO LONGER AVAILABLE")):
+        return False, True
+    return False, False
+
+
 def _analyze_chunk_with_gemini(
     settings: PipelineSettings,
     chunk: ProxyChunk,
     prompt: str,
     ref_images: list[tuple[str, Path]],
+    progress_cb: Optional[Any] = None,
+    retry_delays: tuple[int, ...] = (12, 25, 45),
 ) -> list[dict[str, Any]]:
     from google import genai
     from google.genai import types
@@ -146,7 +158,6 @@ def _analyze_chunk_with_gemini(
     client = genai.Client(api_key=settings.gemini_api_key)
     uploaded_video = client.files.upload(file=str(chunk.chunk_path))
     try:
-        # Wait for Gemini file processing to reach ACTIVE state
         while getattr(uploaded_video.state, "name", str(uploaded_video.state)) == "PROCESSING":
             time.sleep(2)
             uploaded_video = client.files.get(name=uploaded_video.name)
@@ -159,15 +170,50 @@ def _analyze_chunk_with_gemini(
             )
         contents.append(prompt)
 
-        response = client.models.generate_content(
-            model=settings.gemini_model,
-            contents=contents,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                temperature=0.1,
-            ),
+        candidate_models = list(
+            dict.fromkeys([settings.gemini_model, *settings.gemini_fallback_models])
         )
-        return parse_gemini_events_json(response.text or "{}")
+        last_err: Optional[Exception] = None
+
+        for model_name in candidate_models:
+            attempts = len(retry_delays) + 1
+            for attempt in range(attempts):
+                try:
+                    if progress_cb:
+                        progress_cb(
+                            f"Chunk {chunk.chunk_index + 1} ({chunk.chunk_path.name}): calling {model_name}"
+                            + (f" (retry {attempt}/{len(retry_delays)})" if attempt > 0 else "")
+                            + "..."
+                        )
+                    response = client.models.generate_content(
+                        model=model_name,
+                        contents=contents,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.1,
+                        ),
+                    )
+                    return parse_gemini_events_json(response.text or "{}")
+                except Exception as err:
+                    last_err = err
+                    retry_same, try_fallback = _is_retryable_or_fallback_error(err)
+                    if retry_same and attempt < len(retry_delays):
+                        wait_s = retry_delays[attempt]
+                        if progress_cb:
+                            progress_cb(
+                                f"{model_name} busy (503/429) on chunk {chunk.chunk_index + 1} — waiting {wait_s}s to retry..."
+                            )
+                        time.sleep(wait_s)
+                        continue
+                    if try_fallback:
+                        if progress_cb:
+                            progress_cb(
+                                f"{model_name} unavailable on chunk {chunk.chunk_index + 1} — trying next fallback model..."
+                            )
+                        break
+                    raise
+
+        raise RuntimeError(f"All Gemini models failed ({candidate_models}): {last_err}")
     finally:
         try:
             client.files.delete(name=uploaded_video.name)
@@ -181,12 +227,13 @@ def analyze_match_folder(
     settings: PipelineSettings,
     calibration: Optional[CalibrationStore] = None,
     use_nvenc: Optional[bool] = None,
+    progress_cb: Optional[Any] = None,
 ) -> MatchDraft:
     """
     Runs the full unattended overnight pass on a match folder:
       1. Auto-loads/creates match_config.json
       2. Builds tiny NVENC 720p/2fps overlapping proxy chunks on NVMe scratch
-      3. Runs Gemini multimodal review with roster, kit color (#cabba2), & calibration memory
+      3. Runs Gemini multimodal review with retries, model fallback, and per-chunk checkpoints
       4. Deduplicates chunk seams, computes both-teams + player stats, flags <100% clips
       5. Saves draft_review.json locally (never mutates Google Sheets directly!)
     """
@@ -202,8 +249,15 @@ def analyze_match_folder(
     ref_images = cal.get_player_reference_images([p.player_id for p in context.attendees])
     player_names = {p.player_id: p.name for p in context.attendees}
 
+    ckpt_dir = settings.nvme_scratch / match_folder.name / "chunk_results"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+
     all_events: list[MatchEvent] = []
-    for rel_video in cfg.primary_videos:
+    for v_idx, rel_video in enumerate(cfg.primary_videos, start=1):
+        if progress_cb:
+            progress_cb(
+                f"Building/checking NVENC proxies for video {v_idx}/{len(cfg.primary_videos)} ({rel_video})..."
+            )
         chunks = build_proxy_chunks(
             match_folder=match_folder,
             relative_video_path=rel_video,
@@ -214,8 +268,27 @@ def analyze_match_folder(
             use_nvenc=use_nvenc,
         )
         for c_idx, chunk in enumerate(chunks):
-            prompt = build_chunk_prompt(context, chunk, guidance, cfg.toasty_kit_override)
-            raw_events = _analyze_chunk_with_gemini(settings, chunk, prompt, ref_images)
+            ckpt_file = ckpt_dir / f"{chunk.chunk_path.stem}.json"
+            if ckpt_file.exists():
+                if progress_cb:
+                    progress_cb(
+                        f"Loaded cached checkpoint for video {v_idx}/{len(cfg.primary_videos)}, "
+                        f"chunk {c_idx + 1}/{len(chunks)}."
+                    )
+                raw_events = json.loads(ckpt_file.read_text(encoding="utf-8"))
+            else:
+                if progress_cb:
+                    progress_cb(
+                        f"Video {v_idx}/{len(cfg.primary_videos)} · Chunk {c_idx + 1}/{len(chunks)}: uploading & analyzing..."
+                    )
+                prompt = build_chunk_prompt(context, chunk, guidance, cfg.toasty_kit_override)
+                raw_events = _analyze_chunk_with_gemini(
+                    settings, chunk, prompt, ref_images, progress_cb=progress_cb
+                )
+                ckpt_file.write_text(json.dumps(raw_events, indent=2) + "\n", encoding="utf-8")
+                if c_idx < len(chunks) - 1 and settings.gemini_rpm_delay_seconds > 0:
+                    time.sleep(settings.gemini_rpm_delay_seconds)
+
             for raw in raw_events:
                 offset = float(raw.get("chunk_offset_sec") or 0.0)
                 abs_time = chunk.start_sec + offset
@@ -254,8 +327,6 @@ def analyze_match_folder(
                         notes=str(raw.get("notes") or ""),
                     )
                 )
-            if c_idx < len(chunks) - 1 and settings.gemini_rpm_delay_seconds > 0:
-                time.sleep(settings.gemini_rpm_delay_seconds)
 
     events = deduplicate_seam_events(all_events)
     toasty_stats, opp_stats, player_stats, warnings = aggregate_match_stats(

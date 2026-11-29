@@ -219,6 +219,13 @@ def test_parse_gemini_and_seam_dedup():
     assert deduped[0].confidence == 0.94
     assert deduped[0].event_id == "m21_e001"
 
+    from toasty_film.analyzer import _is_retryable_or_fallback_error
+
+    assert _is_retryable_or_fallback_error(RuntimeError("503 UNAVAILABLE high demand")) == (True, True)
+    assert _is_retryable_or_fallback_error(RuntimeError("429 RESOURCE_EXHAUSTED")) == (True, True)
+    assert _is_retryable_or_fallback_error(RuntimeError("404 NOT_FOUND no longer available")) == (False, True)
+    assert _is_retryable_or_fallback_error(RuntimeError("401 Invalid API key")) == (False, False)
+
 
 def test_folder_inference_and_benchmark():
     assert infer_match_id_from_folder(Path("2026-11-29_m95_Semline")) == "m95"
