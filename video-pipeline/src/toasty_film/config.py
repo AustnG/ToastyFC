@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import re
 from dataclasses import dataclass
@@ -14,7 +13,12 @@ from dotenv import load_dotenv
 from .models import MatchConfig
 
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".mkv", ".avi", ".m4v"}
+SKIP_DIR_NAMES = {"assets", "output", "scratch", ".venv", "__pycache__", "proxies", "render_parts"}
+
 MATCH_ID_PATTERN = re.compile(r"(?:^|[_\-\s])(m\d+)(?:$|[_\-\s])", re.IGNORECASE)
+# Matches both "2026.11.21 - Toasty FC vs Deportivo de Loco" and "2026-11-21_Opponent"
+DATE_PATTERN = re.compile(r"(20\d{2})[.\-/](\d{2})[.\-/](\d{2})")
+VS_OPPONENT_PATTERN = re.compile(r"\bvs\.?\s+(.+)$", re.IGNORECASE)
 
 
 @dataclass
@@ -37,12 +41,15 @@ class PipelineSettings:
 
     @classmethod
     def load(cls, env_file: Optional[Path] = None) -> "PipelineSettings":
+        pkg_root = Path(__file__).resolve().parents[2]
+        default_env = pkg_root / ".env"
         if env_file and env_file.exists():
-            load_dotenv(env_file)
+            load_dotenv(env_file, override=True)
+        elif default_env.exists():
+            load_dotenv(default_env, override=True)
         else:
             load_dotenv()
 
-        pkg_root = Path(__file__).resolve().parents[2]
         return cls(
             gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
             gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
@@ -50,7 +57,7 @@ class PipelineSettings:
                 "TOASTY_SPREADSHEET_ID", "1194eXv6isWkB-UYZejnki6I3J25FguxVMJZS26PgdeM"
             ),
             service_account_json_path=os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON_PATH") or None,
-            nas_root=Path(os.getenv("NAS_ROOT", "V:/ToastyFC")),
+            nas_root=Path(os.getenv("NAS_ROOT", r"V:\[01] Soccer")),
             nvme_scratch=Path(os.getenv("NVME_SCRATCH", str(pkg_root / "scratch"))),
             toasty_shorthand=os.getenv("TOASTY_SHORTHAND", "TOA"),
             toasty_kit_color=os.getenv("TOASTY_KIT_COLOR", "#cabba2"),
@@ -71,28 +78,62 @@ def infer_match_id_from_folder(folder: Path) -> Optional[str]:
     return None
 
 
+def infer_date_and_opponent_from_folder(folder: Path) -> tuple[Optional[str], Optional[str]]:
+    """
+    Parses folder names like:
+      - '2026.11.21 - Toasty FC vs Deportivo de Loco' -> ('2026-11-21', 'Deportivo de Loco')
+      - '2026.06.11 - Toasty FC vs Almost Athletic FC' -> ('2026-06-11', 'Almost Athletic FC')
+      - '2026-11-29_m95_Semline' -> ('2026-11-29', 'Semline')
+    """
+    name = folder.name
+    date_str: Optional[str] = None
+    dm = DATE_PATTERN.search(name)
+    if dm:
+        date_str = f"{dm.group(1)}-{dm.group(2)}-{dm.group(3)}"
+
+    opp: Optional[str] = None
+    vm = VS_OPPONENT_PATTERN.search(name)
+    if vm:
+        opp = vm.group(1).strip()
+    return date_str, opp
+
+
 def discover_raw_videos(match_folder: Path) -> list[str]:
-    """Finds raw video clips in raw/ subfolder (or directly inside match_folder)."""
+    r"""
+    Finds raw video clips in raw/ subfolder (if present) OR directly inside match_folder
+    (matching V:\[01] Soccer\2026\2026.06.11 - Toasty FC vs ...\Cam01.MP4, 2026-11-21.mp4, etc.).
+    Skips already-rendered highlight outputs.
+    """
     raw_dir = match_folder / "raw"
     search_dir = raw_dir if raw_dir.is_dir() else match_folder
     files = sorted(
         p
         for p in search_dir.iterdir()
-        if p.is_file() and p.suffix.lower() in VIDEO_EXTENSIONS
+        if p.is_file()
+        and p.suffix.lower() in VIDEO_EXTENSIONS
+        and "_highlights_1080p" not in p.name.lower()
     )
     return [p.relative_to(match_folder).as_posix() for p in files]
 
 
-def load_or_create_match_config(match_folder: Path, match_id: Optional[str] = None) -> MatchConfig:
-    """Loads match_config.json if present, or auto-generates a sensible default."""
+def load_or_create_match_config(
+    match_folder: Path,
+    match_id: Optional[str] = None,
+    save: bool = True,
+) -> MatchConfig:
+    """Loads match_config.json if present, or auto-generates a smart default for Veo / Mevo."""
     cfg_path = match_folder / "match_config.json"
     if cfg_path.exists():
-        return MatchConfig.model_validate_json(cfg_path.read_text(encoding="utf-8"))
+        cfg = MatchConfig.model_validate_json(cfg_path.read_text(encoding="utf-8"))
+        if match_id and cfg.match_id != match_id:
+            cfg.match_id = match_id
+            if save:
+                cfg_path.write_text(cfg.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        return cfg
 
     resolved_id = match_id or infer_match_id_from_folder(match_folder) or match_folder.name
     raw_videos = discover_raw_videos(match_folder)
 
-    # Heuristics: single file or 'veo' in filename -> veo; multiple files -> mevo (first file primary by default)
     if len(raw_videos) == 1 or any("veo" in v.lower() for v in raw_videos):
         veo_files = [v for v in raw_videos if "veo" in v.lower()]
         if veo_files and len(raw_videos) > len(veo_files):
@@ -105,7 +146,6 @@ def load_or_create_match_config(match_folder: Path, match_id: Optional[str] = No
             bonus = []
     else:
         camera_setup = "mevo"
-        # Put non-goal-cam files as primary, goal cam as bonus angle for v2
         goal_cams = [v for v in raw_videos if "goal" in v.lower()]
         non_goal = [v for v in raw_videos if v not in goal_cams]
         primary = non_goal if non_goal else raw_videos[:1]
@@ -117,19 +157,49 @@ def load_or_create_match_config(match_folder: Path, match_id: Optional[str] = No
         primary_videos=primary,
         bonus_angles=bonus,
     )
-    cfg_path.write_text(cfg.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    if save:
+        cfg_path.write_text(cfg.model_dump_json(indent=2) + "\n", encoding="utf-8")
     return cfg
 
 
-def discover_match_folders(root: Path) -> list[Path]:
-    """Recursively locates match folders containing a raw/ folder or match_config.json."""
+def discover_match_folders(root: Path, max_depth: int = 3) -> list[Path]:
+    r"""
+    Discovers match folders under NAS_ROOT (e.g. V:\[01] Soccer\2023..2026\YYYY.MM.DD - Toasty FC vs ...).
+    Supports BOTH raw/ subfolders AND videos stored directly inside the match folder,
+    while skipping Assets/, output/, scratch/, etc.
+    """
     if not root.exists():
         return []
+
     found: list[Path] = []
-    for p in sorted(root.rglob("*")):
-        if not p.is_dir():
-            continue
-        if (p / "match_config.json").exists() or (p / "raw").is_dir():
-            if p not in found:
-                found.append(p)
-    return found
+    root_depth = len(root.resolve().parts)
+
+    def _walk(current: Path) -> None:
+        if current.name.lower() in SKIP_DIR_NAMES:
+            return
+        depth = len(current.resolve().parts) - root_depth
+        if depth > max_depth:
+            return
+
+        if depth > 0:
+            has_raw_sub = (current / "raw").is_dir()
+            has_cfg = (current / "match_config.json").exists()
+            has_direct_videos = any(
+                p.is_file()
+                and p.suffix.lower() in VIDEO_EXTENSIONS
+                and "_highlights_1080p" not in p.name.lower()
+                for p in current.iterdir()
+            )
+            if has_raw_sub or has_cfg or has_direct_videos:
+                found.append(current)
+                return  # Don't recurse inside a discovered match folder's raw/ or output/
+
+        try:
+            subdirs = sorted(p for p in current.iterdir() if p.is_dir())
+        except OSError:
+            return
+        for sub in subdirs:
+            _walk(sub)
+
+    _walk(root)
+    return sorted(found, key=lambda p: p.name, reverse=True)

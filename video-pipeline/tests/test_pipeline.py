@@ -253,6 +253,57 @@ def test_folder_inference_and_benchmark():
     assert "Team exact matches (both squads): 18/18" in text
 
 
+def test_real_nas_layout_discovery_and_date_matching(tmp_path: Path):
+    from toasty_film.config import (
+        discover_match_folders,
+        discover_raw_videos,
+        infer_date_and_opponent_from_folder,
+    )
+    from toasty_film.sheets_client import SheetsClient
+
+    soccer_root = tmp_path / "[01] Soccer"
+    (soccer_root / "Assets").mkdir(parents=True)
+    (soccer_root / "Assets" / "stinger.mp4").write_bytes(b"fake")
+
+    mevo_dir = soccer_root / "2026" / "2026.06.11 - Toasty FC vs Almost Athletic FC"
+    mevo_dir.mkdir(parents=True)
+    (mevo_dir / "Cam01.MP4").write_bytes(b"fake")
+    (mevo_dir / "Cam02.MP4").write_bytes(b"fake")
+    (mevo_dir / "Cam03-GoalCam.MP4").write_bytes(b"fake")
+
+    veo_dir = soccer_root / "2026" / "2026.11.21 - Toasty FC vs Deportivo de Loco"
+    veo_dir.mkdir(parents=True)
+    (veo_dir / "2026-11-21.mp4").write_bytes(b"fake")
+
+    discovered = discover_match_folders(soccer_root)
+    names = [p.name for p in discovered]
+    assert "Assets" not in names
+    assert "2026.06.11 - Toasty FC vs Almost Athletic FC" in names
+    assert "2026.11.21 - Toasty FC vs Deportivo de Loco" in names
+
+    assert infer_date_and_opponent_from_folder(mevo_dir) == ("2026-06-11", "Almost Athletic FC")
+    assert infer_date_and_opponent_from_folder(veo_dir) == ("2026-11-21", "Deportivo de Loco")
+
+    # Auto-resolve to Matches rows by date (no mXX in folder name required!)
+    sheet_rows = [
+        {"id": "m84", "date": "2026-06-11", "opponent": "Almost Athletic FC"},
+        {"id": "m94", "date": "2026-11-21", "opponent": "Deportivo de Loco"},
+    ]
+    assert SheetsClient.match_folder_to_sheet_row(mevo_dir, sheet_rows)["id"] == "m84"
+    assert SheetsClient.match_folder_to_sheet_row(veo_dir, sheet_rows)["id"] == "m94"
+
+    # Mevo splits GoalCam into bonus_angles; Veo picks single file
+    mevo_cfg = load_or_create_match_config(mevo_dir, match_id="m84")
+    assert mevo_cfg.camera_setup == "mevo"
+    assert mevo_cfg.primary_videos == ["Cam01.MP4", "Cam02.MP4"]
+    assert mevo_cfg.bonus_angles == ["Cam03-GoalCam.MP4"]
+
+    veo_cfg = load_or_create_match_config(veo_dir, match_id="m94")
+    assert veo_cfg.camera_setup == "veo"
+    assert veo_cfg.primary_videos == ["2026-11-21.mp4"]
+    assert discover_raw_videos(veo_dir) == ["2026-11-21.mp4"]
+
+
 def test_end_to_end_proxy_render_fcpxml_and_review_ui(tmp_path: Path):
     match_dir = tmp_path / "2026-11-29_m999_Semline"
     raw_dir = match_dir / "raw"
