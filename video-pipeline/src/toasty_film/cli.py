@@ -23,22 +23,31 @@ from .sheets_client import SheetsClient
 
 def cmd_analyze(args: argparse.Namespace, settings: PipelineSettings) -> int:
     target = Path(args.path)
-    folders = [target] if ((target / "raw").is_dir() or (target / "match_config.json").exists()) else discover_match_folders(target)
+    from .config import discover_raw_videos
+
+    is_single = (
+        (target / "raw").is_dir()
+        or (target / "match_config.json").exists()
+        or len(discover_raw_videos(target)) > 0
+    )
+    folders = [target] if is_single else discover_match_folders(target)
     if not folders:
         print(f"No match folders found under {target}", file=sys.stderr)
         return 1
 
     sheets = SheetsClient(settings)
+    match_rows = sheets.list_matches_index()
     for folder in folders:
         draft_file = folder / "draft_review.json"
         if draft_file.exists() and not args.force:
             print(f"[SKIP] {folder.name} already has draft_review.json (use --force to re-run)")
             continue
-        cfg = load_or_create_match_config(folder, match_id=args.match_id)
-        mid = args.match_id or cfg.match_id or infer_match_id_from_folder(folder)
+        matched_row = sheets.match_folder_to_sheet_row(folder, match_rows)
+        mid = args.match_id or (matched_row["id"] if matched_row else None) or infer_match_id_from_folder(folder)
         if not mid:
-            print(f"[SKIP] Could not infer matchId for {folder}", file=sys.stderr)
+            print(f"[SKIP] Could not match {folder.name} to a Matches row (pass --match-id mXX)", file=sys.stderr)
             continue
+        load_or_create_match_config(folder, match_id=mid)
         print(f"\n=== Analyzing {folder.name} ({mid}) ===")
         ctx = sheets.load_match_context(mid)
         draft = analyze_match_folder(folder, ctx, settings)

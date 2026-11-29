@@ -11,7 +11,11 @@ import requests
 from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 
-from .config import PipelineSettings
+from .config import (
+    PipelineSettings,
+    infer_date_and_opponent_from_folder,
+    infer_match_id_from_folder,
+)
 from .models import (
     MatchContext,
     MatchDraft,
@@ -89,6 +93,44 @@ class SheetsClient:
             d["_row"] = str(idx)
             records.append(d)
         return records
+
+    def list_matches_index(self) -> list[dict[str, str]]:
+        """Returns lightweight match metadata rows from the Matches tab for folder auto-matching."""
+        raw = self.read_tabs(["Matches"])
+        return self._rows_to_dicts(raw.get("Matches", []))
+
+    @staticmethod
+    def match_folder_to_sheet_row(
+        folder: Path, match_rows: list[dict[str, str]]
+    ) -> Optional[dict[str, str]]:
+        """Resolves a NAS folder (by mXX id OR YYYY.MM.DD date + opponent) to a Matches row."""
+        explicit_id = infer_match_id_from_folder(folder)
+        if explicit_id:
+            for m in match_rows:
+                if m.get("id", "").lower() == explicit_id.lower():
+                    return m
+
+        date_str, opp_hint = infer_date_and_opponent_from_folder(folder)
+        if not date_str:
+            return None
+
+        same_date = [
+            m for m in match_rows if m.get("date", "").replace("/", "-") == date_str
+        ]
+        if len(same_date) == 1:
+            return same_date[0]
+        if len(same_date) > 1 and opp_hint:
+            hint_low = opp_hint.lower()
+            for m in same_date:
+                opp_val = m.get("opponent", "").lower()
+                if opp_val and (opp_val in hint_low or hint_low in opp_val):
+                    return m
+            return same_date[0]
+        return None
+
+    def resolve_match_id_for_folder(self, folder: Path) -> Optional[str]:
+        row = self.match_folder_to_sheet_row(folder, self.list_matches_index())
+        return row.get("id") if row else infer_match_id_from_folder(folder)
 
     def load_match_context(self, match_id: str) -> MatchContext:
         """Pulls match metadata, final score, opponent color, and exact attendee roster from Sheets."""

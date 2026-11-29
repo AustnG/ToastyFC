@@ -1,7 +1,9 @@
-"""Local FastAPI Review UI server (http://localhost:8765) with HTTP Range video streaming."""
+"""Local FastAPI Review UI server (http://localhost:8765) with NAS browser, background AI analysis, benchmark, and Byte-Range video streaming."""
 
 from __future__ import annotations
 
+import threading
+import uuid
 from pathlib import Path
 from typing import Any, Optional
 
@@ -9,8 +11,16 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, StreamingResponse
 from pydantic import BaseModel
 
+from .analyzer import analyze_match_folder
+from .benchmark import compare_draft_to_ground_truth, format_benchmark_report
 from .calibration import CalibrationStore
-from .config import PipelineSettings, discover_match_folders
+from .config import (
+    PipelineSettings,
+    discover_match_folders,
+    discover_raw_videos,
+    infer_date_and_opponent_from_folder,
+    load_or_create_match_config,
+)
 from .fcpxml import export_davinci_fcpxml
 from .models import MatchDraft, MatchEvent, aggregate_match_stats
 from .renderer import render_highlight_reel
@@ -24,6 +34,12 @@ class ApproveRequest(BaseModel):
 
 class AddRuleRequest(BaseModel):
     rule: str
+
+
+class AnalyzeFolderRequest(BaseModel):
+    folder_path: str
+    match_id: str
+    force: bool = False
 
 
 def _recompute_and_save(draft: MatchDraft, calibration_dir: Path) -> MatchDraft:
@@ -49,13 +65,21 @@ def create_app(
     cfg = settings or PipelineSettings.load()
     app = FastAPI(title="Toasty FC Film Room — Local Review UI")
     ui_html_path = Path(__file__).parent / "review_ui" / "index.html"
+    jobs: dict[str, dict[str, Any]] = {}
+
+    def all_known_folders() -> list[Path]:
+        folders: list[Path] = []
+        seen: set[str] = set()
+        for f in list(extra_folders or []) + (discover_match_folders(cfg.nas_root) if cfg.nas_root.exists() else []):
+            key = str(f.resolve())
+            if key not in seen:
+                seen.add(key)
+                folders.append(f)
+        return folders
 
     def find_drafts() -> dict[str, Path]:
-        folders = list(extra_folders or [])
-        if cfg.nas_root.exists():
-            folders.extend(discover_match_folders(cfg.nas_root))
         by_id: dict[str, Path] = {}
-        for folder in folders:
+        for folder in all_known_folders():
             dp = folder / "draft_review.json"
             if dp.exists():
                 try:
@@ -74,6 +98,112 @@ def create_app(
     @app.get("/", response_class=HTMLResponse)
     def index() -> str:
         return ui_html_path.read_text(encoding="utf-8")
+
+    @app.get("/api/nas/folders")
+    def list_nas_folders() -> dict[str, Any]:
+        r"""Lists every match folder under NAS_ROOT (e.g. V:\[01] Soccer\2023..2026) auto-matched to Sheets."""
+        match_rows: list[dict[str, str]] = []
+        sheets_error: Optional[str] = None
+        try:
+            match_rows = SheetsClient(cfg).list_matches_index()
+        except Exception as err:
+            sheets_error = str(err)
+
+        items = []
+        for folder in all_known_folders():
+            videos = discover_raw_videos(folder)
+            matched = SheetsClient.match_folder_to_sheet_row(folder, match_rows) if match_rows else None
+            date_hint, opp_hint = infer_date_and_opponent_from_folder(folder)
+            dp = folder / "draft_review.json"
+            draft_status = "not_analyzed"
+            draft_match_id = matched["id"] if matched else None
+            if dp.exists():
+                try:
+                    d = MatchDraft.model_validate_json(dp.read_text(encoding="utf-8"))
+                    draft_status = d.status
+                    draft_match_id = d.context.match_id
+                except Exception:
+                    pass
+
+            goal_cams = [v for v in videos if "goal" in v.lower()]
+            camera_label = (
+                "Veo (1 file)"
+                if len(videos) == 1
+                else f"Mevo ({len(videos) - len(goal_cams)} main + {len(goal_cams)} goal cam)"
+            )
+            items.append(
+                {
+                    "folder_name": folder.name,
+                    "folder_path": str(folder),
+                    "year": folder.parent.name if folder.parent else "",
+                    "match_id": draft_match_id,
+                    "sheet_opponent": matched.get("opponent") if matched else (opp_hint or ""),
+                    "sheet_date": matched.get("date") if matched else (date_hint or ""),
+                    "sheet_score": (
+                        f"{matched.get('toastyScore', '')}-{matched.get('opponentScore', '')}"
+                        if matched and matched.get("toastyScore", "") != ""
+                        else ""
+                    ),
+                    "sheet_stats_status": matched.get("statsStatus", "") if matched else "",
+                    "videos": videos,
+                    "camera_label": camera_label,
+                    "status": draft_status,
+                }
+            )
+
+        return {
+            "nas_root": str(cfg.nas_root),
+            "nas_exists": cfg.nas_root.exists(),
+            "sheets_error": sheets_error,
+            "folders": items,
+        }
+
+    @app.post("/api/nas/analyze")
+    def start_nas_analysis(body: AnalyzeFolderRequest) -> dict[str, Any]:
+        """Launches unattended AI video analysis on a NAS match folder in a background thread."""
+        folder = Path(body.folder_path)
+        if not folder.is_dir():
+            raise HTTPException(status_code=404, detail=f"Folder not found: {folder}")
+
+        job_id = str(uuid.uuid4())[:8]
+        jobs[job_id] = {
+            "job_id": job_id,
+            "match_id": body.match_id,
+            "folder": folder.name,
+            "state": "running",
+            "message": f"Starting NVENC proxy & Gemini AI analysis for {body.match_id} ({folder.name})...",
+            "error": None,
+        }
+
+        def _worker() -> None:
+            try:
+                sheets = SheetsClient(cfg)
+                jobs[job_id]["message"] = f"Loading match context for {body.match_id} from Google Sheets..."
+                ctx = sheets.load_match_context(body.match_id)
+                load_or_create_match_config(folder, match_id=body.match_id)
+                jobs[job_id]["message"] = (
+                    f"Building NVENC proxies on {cfg.nvme_scratch} & running Gemini video pass "
+                    f"(this takes a few minutes — safe to let run)..."
+                )
+                draft = analyze_match_folder(folder, ctx, cfg)
+                flagged = sum(1 for e in draft.events if e.needs_review)
+                jobs[job_id]["state"] = "done"
+                jobs[job_id]["message"] = (
+                    f"Done! Detected {len(draft.events)} events ({flagged} flagged for your review)."
+                )
+            except Exception as err:
+                jobs[job_id]["state"] = "error"
+                jobs[job_id]["error"] = str(err)
+                jobs[job_id]["message"] = f"Analysis failed: {err}"
+
+        threading.Thread(target=_worker, daemon=True).start()
+        return jobs[job_id]
+
+    @app.get("/api/jobs/{job_id}")
+    def get_job(job_id: str) -> dict[str, Any]:
+        if job_id not in jobs:
+            raise HTTPException(status_code=404, detail="Job not found")
+        return jobs[job_id]
 
     @app.get("/api/matches")
     def list_matches() -> list[dict[str, Any]]:
@@ -99,6 +229,21 @@ def create_app(
     def get_match(match_id: str) -> dict[str, Any]:
         return load_draft(match_id).model_dump()
 
+    @app.get("/api/matches/{match_id}/benchmark")
+    def benchmark_match(match_id: str) -> dict[str, Any]:
+        draft = load_draft(match_id)
+        sheets = SheetsClient(cfg)
+        raw = sheets.read_tabs(["Matches", "MatchStats"])
+        matches = sheets._rows_to_dicts(raw.get("Matches", []))
+        mstats = sheets._rows_to_dicts(raw.get("MatchStats", []))
+
+        gt_match = next((m for m in matches if m.get("id", "").lower() == match_id.lower()), None)
+        if not gt_match:
+            raise HTTPException(status_code=404, detail=f"Match {match_id} not found in Google Sheets.")
+        gt_players = [r for r in mstats if r.get("matchId", "").lower() == match_id.lower()]
+        report = compare_draft_to_ground_truth(draft, gt_match, gt_players)
+        return {"report": report, "text": format_benchmark_report(report)}
+
     @app.put("/api/matches/{match_id}/events/{event_id}")
     def update_event(match_id: str, event_id: str, updated: MatchEvent) -> dict[str, Any]:
         draft = load_draft(match_id)
@@ -118,7 +263,6 @@ def create_app(
         found = False
         for i, ev in enumerate(draft.events):
             if ev.event_id == event_id:
-                # Record AI -> Human corrections in calibration_log.json
                 for field in ("event_type", "team", "player_id", "assist_player_id", "keep_in_highlight"):
                     old_val = getattr(ev, field)
                     new_val = getattr(updated, field)

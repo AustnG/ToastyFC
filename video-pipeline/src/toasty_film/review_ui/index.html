@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toasty FC Film Room — AI Review UI</title>
+  <title>Toasty FC Film Room — AI Review &amp; NAS Studio</title>
   <style>
     :root {
       --bg: #0d0d0f;
@@ -18,20 +18,23 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); background: #111114; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); background: #111114; flex-wrap: wrap; gap: 10px; }
     header h1 { margin: 0; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
     header h1 span { color: var(--tan); }
     select, input, button { font-family: inherit; font-size: 13px; border-radius: 6px; }
     select, input[type="text"], input[type="number"] { background: #101014; color: var(--text); border: 1px solid var(--border); padding: 6px 8px; }
     button { border: none; padding: 7px 12px; cursor: pointer; font-weight: 600; background: #27272f; color: var(--text); }
     button:hover { filter: brightness(1.12); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
     button.primary { background: var(--red); color: #fff; }
     button.tan { background: var(--tan); color: #111; }
     button.green { background: var(--green); color: #fff; }
-    .layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; padding: 16px 20px; max-width: 1560px; margin: 0 auto; }
+    .container { max-width: 1560px; margin: 0 auto; padding: 16px 20px; }
+    .layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
     video { width: 100%; border-radius: 8px; background: #000; max-height: 430px; }
     .warnings { background: rgba(180, 83, 9, 0.18); border: 1px solid #92400e; color: #fde68a; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
+    .job-banner { background: rgba(202, 187, 162, 0.12); border: 1px solid var(--tan); color: var(--text); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; display: none; }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .tab.active { background: var(--tan); color: #111; }
     .event-list { display: flex; flex-direction: column; gap: 10px; max-height: 70vh; overflow-y: auto; padding-right: 4px; }
@@ -46,64 +49,90 @@
     .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; background: #1f1f26; border: 1px solid var(--border); padding: 4px 7px; border-radius: 6px; cursor: pointer; }
     .chip.on { border-color: var(--tan); background: rgba(202, 187, 162, 0.16); }
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-    th, td { padding: 5px 6px; border-bottom: 1px solid var(--border); text-align: center; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; }
     th:first-child, td:first-child { text-align: left; }
     .muted { color: var(--muted); font-size: 12px; }
-    pre { background: #0b0b0e; border: 1px solid var(--border); padding: 10px; border-radius: 6px; overflow: auto; max-height: 200px; font-size: 11px; }
+    pre { background: #0b0b0e; border: 1px solid var(--border); padding: 10px; border-radius: 6px; overflow: auto; max-height: 280px; font-size: 12px; white-space: pre-wrap; }
   </style>
 </head>
 <body>
   <header>
-    <h1>TOASTY FC <span>FILM ROOM</span> · AI Review &amp; Highlight Studio</h1>
-    <div style="display:flex;gap:8px;align-items:center;">
+    <h1>TOASTY FC <span>FILM ROOM</span> · No-Terminal AI Studio</h1>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="tan" id="viewNasBtn" onclick="switchView('nas')">1. NAS Library &amp; Analyze</button>
+      <button id="viewReviewBtn" onclick="switchView('review')">2. Review &amp; Render</button>
       <select id="matchSelect"></select>
+      <button onclick="runBenchmark()">Run Benchmark</button>
       <button onclick="previewApprove()">Dry-Run Sheets Diff</button>
       <button class="green" onclick="approveAndPush()">Approve &amp; Push to Sheets</button>
       <button class="primary" onclick="renderHighlights()">Render 1080p + DaVinci FCPXML</button>
     </div>
   </header>
 
-  <div class="layout">
-    <!-- Left: Video Player + Live Calculated Stats -->
-    <div style="display:flex;flex-direction:column;gap:14px;">
-      <div class="panel">
-        <div id="matchMeta" class="muted" style="margin-bottom:8px;">Select a match draft...</div>
-        <video id="player" controls preload="metadata"></video>
-        <div id="statusBox" class="muted" style="margin-top:8px;"></div>
-      </div>
+  <div class="container">
+    <div id="jobBanner" class="job-banner"></div>
 
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>Both Teams — Live Team Stats (Matches + Outro Card)</strong>
-          <span class="muted">shotsOffTarget + shotsOnTarget = Total Shots</span>
+    <!-- VIEW 1: NAS LIBRARY & 1-CLICK AI ANALYSIS -->
+    <div id="nasView" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <strong style="font-size:15px;">Synology NAS Match Library</strong>
+          <div id="nasRootInfo" class="muted">Scanning NAS folder...</div>
         </div>
-        <table id="teamTable"></table>
-      </div>
-
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>Toasty FC Player Box Score (Auto +/- from Goal Checkboxes)</strong>
-          <label class="muted">POTM: <select id="potmSelect"></select></label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="nasFilter" placeholder="Filter year, opponent, or matchId..." oninput="renderNasTable()" style="width:240px;" />
+          <button onclick="loadNasFolders()">Refresh NAS</button>
         </div>
-        <table id="playerTable"></table>
       </div>
-
-      <div class="panel" id="outputPanel" style="display:none;">
-        <strong>Action Output</strong>
-        <pre id="outputPre"></pre>
+      <div id="nasError" class="warnings" style="display:none;"></div>
+      <div style="overflow-x:auto;max-height:72vh;overflow-y:auto;">
+        <table id="nasTable"></table>
       </div>
     </div>
 
-    <!-- Right: Review Queue -->
-    <div class="panel">
-      <div id="warningsBox" class="warnings" style="display:none;"></div>
-      <div class="tabs">
-        <button class="tab active" data-filter="flagged" onclick="setFilter('flagged', this)">Needs Review</button>
-        <button class="tab" data-filter="goals" onclick="setFilter('goals', this)">Goals Only</button>
-        <button class="tab" data-filter="all" onclick="setFilter('all', this)">All Events</button>
-        <button class="tab" data-filter="shorts" onclick="setFilter('shorts', this)">Starred for Shorts</button>
+    <!-- VIEW 2: REVIEW & RENDER -->
+    <div id="reviewView" class="layout" style="display:none;">
+      <!-- Left: Video Player + Live Calculated Stats -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="panel">
+          <div id="matchMeta" class="muted" style="margin-bottom:8px;">Select an analyzed match above (or run AI Analysis from NAS Library)...</div>
+          <video id="player" controls preload="metadata"></video>
+          <div id="statusBox" class="muted" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Both Teams — Live Team Stats (Matches + Outro Card)</strong>
+            <span class="muted">shotsOffTarget + shotsOnTarget = Total Shots</span>
+          </div>
+          <table id="teamTable"></table>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Toasty FC Player Box Score (Auto +/- from Goal Checkboxes)</strong>
+            <label class="muted">POTM: <select id="potmSelect"></select></label>
+          </div>
+          <table id="playerTable"></table>
+        </div>
+
+        <div class="panel" id="outputPanel" style="display:none;">
+          <strong>Action / Benchmark Output</strong>
+          <pre id="outputPre"></pre>
+        </div>
       </div>
-      <div id="eventList" class="event-list"></div>
+
+      <!-- Right: Review Queue -->
+      <div class="panel">
+        <div id="warningsBox" class="warnings" style="display:none;"></div>
+        <div class="tabs">
+          <button class="tab active" data-filter="flagged" onclick="setFilter('flagged', this)">Needs Review</button>
+          <button class="tab" data-filter="goals" onclick="setFilter('goals', this)">Goals Only</button>
+          <button class="tab" data-filter="all" onclick="setFilter('all', this)">All Events</button>
+          <button class="tab" data-filter="shorts" onclick="setFilter('shorts', this)">Starred for Shorts</button>
+        </div>
+        <div id="eventList" class="event-list"></div>
+      </div>
     </div>
   </div>
 
@@ -112,16 +141,130 @@
       'goal','own_goal','shot_on_target','shot_off_target','save','block',
       'foul','yellow_card','red_card','corner','highlight_chance','halftime','kickoff'
     ];
+    let nasData = { folders: [] };
     let currentMatchId = null;
     let draft = null;
     let activeFilter = 'flagged';
 
+    function switchView(mode) {
+      document.getElementById('nasView').style.display = mode === 'nas' ? 'block' : 'none';
+      document.getElementById('reviewView').style.display = mode === 'review' ? 'grid' : 'none';
+      document.getElementById('viewNasBtn').className = mode === 'nas' ? 'tan' : '';
+      document.getElementById('viewReviewBtn').className = mode === 'review' ? 'tan' : '';
+    }
+
     async function init() {
+      await Promise.all([loadNasFolders(), loadMatchesDropdown()]);
+      if (currentMatchId) {
+        switchView('review');
+      } else {
+        switchView('nas');
+      }
+    }
+
+    async function loadNasFolders() {
+      nasData = await fetch('/api/nas/folders').then(r => r.json());
+      document.getElementById('nasRootInfo').textContent =
+        `NAS Root: ${nasData.nas_root} (${nasData.nas_exists ? 'Connected' : 'Folder not found'}) · ${nasData.folders.length} match folders discovered`;
+      const errBox = document.getElementById('nasError');
+      if (nasData.sheets_error) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Google Sheets warning: ' + nasData.sheets_error;
+      } else {
+        errBox.style.display = 'none';
+      }
+      renderNasTable();
+    }
+
+    function renderNasTable() {
+      const q = (document.getElementById('nasFilter').value || '').toLowerCase();
+      const rows = (nasData.folders || []).filter(f =>
+        !q ||
+        f.folder_name.toLowerCase().includes(q) ||
+        (f.match_id || '').toLowerCase().includes(q) ||
+        (f.sheet_opponent || '').toLowerCase().includes(q) ||
+        (f.year || '').includes(q)
+      );
+      const tbl = document.getElementById('nasTable');
+      if (!rows.length) {
+        tbl.innerHTML = '<tr><td class="muted" style="padding:16px;">No match folders found yet. Check NAS_ROOT in your .env file.</td></tr>';
+        return;
+      }
+      tbl.innerHTML =
+        '<tr><th>Game Folder (NAS)</th><th>Match ID</th><th>Sheet Score</th><th>Sheet Status</th><th>Camera Files</th><th>AI Status</th><th>Action</th></tr>' +
+        rows.map((f, idx) => {
+          const midVal = f.match_id || '';
+          const statusBadge = f.status === 'not_analyzed'
+            ? '<span class="badge">Not Analyzed</span>'
+            : `<span class="badge ok">${f.status}</span>`;
+          const openBtn = f.status !== 'not_analyzed' && midVal
+            ? `<button class="green" onclick="openInReview('${midVal}')">Open Review</button> `
+            : '';
+          return `<tr>
+            <td><strong>${f.folder_name}</strong><div class="muted">${f.year}</div></td>
+            <td><input type="text" id="mid_${idx}" value="${midVal}" placeholder="e.g. m21" style="width:74px;text-align:center;" /></td>
+            <td>${f.sheet_score || '—'}</td>
+            <td>${f.sheet_stats_status || '—'}</td>
+            <td class="muted">${f.camera_label}</td>
+            <td>${statusBadge}</td>
+            <td style="white-space:nowrap;">
+              ${openBtn}
+              <button class="tan" onclick="triggerAnalyze(${idx})">${f.status === 'not_analyzed' ? 'Run AI Analysis' : 'Re-Run AI'}</button>
+            </td>
+          </tr>`;
+        }).join('');
+    }
+
+    async function triggerAnalyze(idx) {
+      const q = (document.getElementById('nasFilter').value || '').toLowerCase();
+      const rows = (nasData.folders || []).filter(f =>
+        !q ||
+        f.folder_name.toLowerCase().includes(q) ||
+        (f.match_id || '').toLowerCase().includes(q) ||
+        (f.sheet_opponent || '').toLowerCase().includes(q) ||
+        (f.year || '').includes(q)
+      );
+      const f = rows[idx];
+      const matchId = (document.getElementById(`mid_${idx}`).value || '').trim();
+      if (!matchId) {
+        alert('Enter the matchId (e.g. m21) in the Match ID box before running AI Analysis.');
+        return;
+      }
+      const banner = document.getElementById('jobBanner');
+      banner.style.display = 'block';
+      banner.textContent = `Starting AI analysis for ${matchId} (${f.folder_name})...`;
+
+      const job = await fetch('/api/nas/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ folder_path: f.folder_path, match_id: matchId, force: true }),
+      }).then(r => r.json());
+
+      const poll = setInterval(async () => {
+        const st = await fetch(`/api/jobs/${job.job_id}`).then(r => r.json());
+        banner.textContent = `[${st.match_id}] ${st.message}`;
+        if (st.state === 'done' || st.state === 'error') {
+          clearInterval(poll);
+          await Promise.all([loadNasFolders(), loadMatchesDropdown()]);
+          if (st.state === 'done') {
+            openInReview(st.match_id);
+          }
+        }
+      }, 3000);
+    }
+
+    async function openInReview(matchId) {
+      document.getElementById('matchSelect').value = matchId;
+      await loadMatch(matchId);
+      switchView('review');
+    }
+
+    async function loadMatchesDropdown() {
       const matches = await fetch('/api/matches').then(r => r.json());
       const sel = document.getElementById('matchSelect');
       sel.innerHTML = '';
       if (!matches.length) {
-        document.getElementById('matchMeta').textContent = 'No analyzed draft_review.json files found yet.';
+        sel.innerHTML = '<option value="">No analyzed matches yet</option>';
         return;
       }
       matches.forEach(m => {
@@ -130,11 +273,16 @@
         opt.textContent = `${m.match_id} · ${m.date} vs ${m.opponent} (${m.score}) — ${m.events_flagged} flagged`;
         sel.appendChild(opt);
       });
-      sel.onchange = () => loadMatch(sel.value);
-      loadMatch(matches[0].match_id);
+      sel.onchange = () => { loadMatch(sel.value); switchView('review'); };
+      if (!currentMatchId) {
+        await loadMatch(matches[0].match_id);
+      } else {
+        sel.value = currentMatchId;
+      }
     }
 
     async function loadMatch(matchId) {
+      if (!matchId) return;
       currentMatchId = matchId;
       draft = await fetch(`/api/matches/${matchId}`).then(r => r.json());
       renderAll();
@@ -161,6 +309,7 @@
     }
 
     function renderAll() {
+      if (!draft) return;
       const ctx = draft.context;
       document.getElementById('matchMeta').innerHTML =
         `<strong>${ctx.match_id}</strong> · ${ctx.date} · <span style="color:var(--tan)">${ctx.toasty_code}</span> vs <strong>${ctx.opponent} (${ctx.opponent_code})</strong> · Sheet Score: ${ctx.toasty_score ?? '?'} - ${ctx.opponent_score ?? '?'} · Status: <span class="badge">${draft.status}</span>`;
@@ -307,12 +456,21 @@
       renderAll();
     }
 
-    function showOutput(obj) {
+    function showOutput(val) {
       document.getElementById('outputPanel').style.display = 'block';
-      document.getElementById('outputPre').textContent = JSON.stringify(obj, null, 2);
+      document.getElementById('outputPre').textContent = typeof val === 'string' ? val : JSON.stringify(val, null, 2);
+    }
+
+    async function runBenchmark() {
+      if (!currentMatchId) { alert('Select an analyzed match first.'); return; }
+      switchView('review');
+      const res = await fetch(`/api/matches/${currentMatchId}/benchmark`).then(r => r.json());
+      showOutput(res.text || res);
     }
 
     async function previewApprove() {
+      if (!currentMatchId) return;
+      switchView('review');
       const potm = document.getElementById('potmSelect').value;
       const res = await fetch(`/api/matches/${currentMatchId}/approve`, {
         method: 'POST',
@@ -323,6 +481,7 @@
     }
 
     async function approveAndPush() {
+      if (!currentMatchId) return;
       if (!confirm('Push verified Matches, MatchStats, and MatchEvents to Toasty FC Database?')) return;
       const potm = document.getElementById('potmSelect').value;
       const res = await fetch(`/api/matches/${currentMatchId}/approve`, {
@@ -336,6 +495,8 @@
     }
 
     async function renderHighlights() {
+      if (!currentMatchId) return;
+      switchView('review');
       document.getElementById('statusBox').textContent = 'Rendering 1080p highlight reel + DaVinci FCPXML...';
       const res = await fetch(`/api/matches/${currentMatchId}/render`, { method: 'POST' }).then(r => r.json());
       document.getElementById('statusBox').textContent = 'Render complete!';
