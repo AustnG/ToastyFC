@@ -105,22 +105,37 @@ def infer_date_and_opponent_from_folder(folder: Path) -> tuple[Optional[str], Op
     return date_str, opp
 
 
-def discover_raw_videos(match_folder: Path) -> list[str]:
-    r"""
-    Finds raw video clips in raw/ subfolder (if present) OR directly inside match_folder
-    (matching V:\[01] Soccer\2026\2026.06.11 - Toasty FC vs ...\Cam01.MP4, 2026-11-21.mp4, etc.).
-    Skips already-rendered highlight outputs.
-    """
+def is_finished_highlight_video(filename: str) -> bool:
+    """Detects already-edited highlight exports stored alongside raw camera files."""
+    low = filename.lower()
+    if "_highlights_1080p" in low:
+        return True
+    if "highlight" in low:
+        return True
+    if "toasty fc vs" in low or "toasty_fc_vs" in low:
+        return True
+    return False
+
+
+def discover_all_videos(match_folder: Path) -> list[str]:
+    """Lists every video file in raw/ or directly inside match_folder (for UI checkboxes)."""
     raw_dir = match_folder / "raw"
     search_dir = raw_dir if raw_dir.is_dir() else match_folder
     files = sorted(
         p
         for p in search_dir.iterdir()
-        if p.is_file()
-        and p.suffix.lower() in VIDEO_EXTENSIONS
-        and "_highlights_1080p" not in p.name.lower()
+        if p.is_file() and p.suffix.lower() in VIDEO_EXTENSIONS
     )
     return [p.relative_to(match_folder).as_posix() for p in files]
+
+
+def discover_raw_videos(match_folder: Path) -> list[str]:
+    r"""
+    Finds raw camera video clips in raw/ subfolder (if present) OR directly inside match_folder
+    (matching V:\[01] Soccer\2026\2026.06.11 - Toasty FC vs ...\Cam01.MP4, 2026-11-21.mp4, etc.),
+    automatically skipping finished highlight videos like '2023.11.04 - Toasty FC vs Semline Highlights.mp4'.
+    """
+    return [v for v in discover_all_videos(match_folder) if not is_finished_highlight_video(Path(v).name)]
 
 
 def load_or_create_match_config(

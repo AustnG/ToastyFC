@@ -191,7 +191,7 @@
         return;
       }
       tbl.innerHTML =
-        '<tr><th>Game Folder (NAS)</th><th>Match ID</th><th>Sheet Score</th><th>Sheet Status</th><th>Camera Files</th><th>AI Status</th><th>Action</th></tr>' +
+        '<tr><th>Game Folder (NAS)</th><th>Match ID</th><th>Sheet Score</th><th>Sheet Status</th><th>Files to Analyze (Highlights &amp; GoalCam Auto-Skipped)</th><th>AI Status</th><th>Action</th></tr>' +
         rows.map((f, idx) => {
           const midVal = f.match_id || '';
           const statusBadge = f.status === 'not_analyzed'
@@ -200,22 +200,29 @@
           const openBtn = f.status !== 'not_analyzed' && midVal
             ? `<button class="green" onclick="openInReview('${midVal}')">Open Review</button> `
             : '';
+          const fileChecks = (f.video_items || []).map(v => {
+            const tag = v.is_highlight ? ' <span class="badge warn">Edited Highlight</span>' : (v.is_goal_cam ? ' <span class="badge">GoalCam</span>' : '');
+            return `<label style="display:block;text-align:left;font-size:11px;margin:2px 0;white-space:nowrap;">
+              <input type="checkbox" class="vid_cb_${idx}" value="${v.path}" ${v.selected ? 'checked' : ''} /> ${v.path}${tag}
+            </label>`;
+          }).join('');
+          const isRerun = f.status !== 'not_analyzed';
           return `<tr>
             <td><strong>${f.folder_name}</strong><div class="muted">${f.year}</div></td>
             <td><input type="text" id="mid_${idx}" value="${midVal}" placeholder="e.g. m21" style="width:74px;text-align:center;" /></td>
             <td>${f.sheet_score || '—'}</td>
             <td>${f.sheet_stats_status || '—'}</td>
-            <td class="muted">${f.camera_label}</td>
+            <td>${fileChecks || '<span class="muted">No videos</span>'}</td>
             <td>${statusBadge}</td>
             <td style="white-space:nowrap;">
               ${openBtn}
-              <button class="tan" onclick="triggerAnalyze(${idx})">${f.status === 'not_analyzed' ? 'Run AI Analysis' : 'Re-Run AI'}</button>
+              <button class="tan" onclick="triggerAnalyze(${idx}, ${isRerun})">${isRerun ? 'Re-Run AI (Fresh)' : 'Run AI Analysis'}</button>
             </td>
           </tr>`;
         }).join('');
     }
 
-    async function triggerAnalyze(idx) {
+    async function triggerAnalyze(idx, isRerun = false) {
       const q = (document.getElementById('nasFilter').value || '').toLowerCase();
       const rows = (nasData.folders || []).filter(f =>
         !q ||
@@ -230,14 +237,25 @@
         alert('Enter the matchId (e.g. m21) in the Match ID box before running AI Analysis.');
         return;
       }
+      const selectedVideos = Array.from(document.querySelectorAll(`.vid_cb_${idx}:checked`)).map(el => el.value);
+      if (!selectedVideos.length) {
+        alert('Check at least one raw video file to analyze.');
+        return;
+      }
       const banner = document.getElementById('jobBanner');
       banner.style.display = 'block';
-      banner.textContent = `Starting AI analysis for ${matchId} (${f.folder_name})...`;
+      banner.textContent = `Starting AI analysis for ${matchId} (${selectedVideos.join(', ')})...`;
 
       const job = await fetch('/api/nas/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ folder_path: f.folder_path, match_id: matchId, force: true }),
+        body: JSON.stringify({
+          folder_path: f.folder_path,
+          match_id: matchId,
+          selected_videos: selectedVideos,
+          force: true,
+          clear_checkpoints: isRerun,
+        }),
       }).then(r => r.json());
 
       const poll = setInterval(async () => {

@@ -16,9 +16,11 @@ from .benchmark import compare_draft_to_ground_truth, format_benchmark_report
 from .calibration import CalibrationStore
 from .config import (
     PipelineSettings,
+    discover_all_videos,
     discover_match_folders,
     discover_raw_videos,
     infer_date_and_opponent_from_folder,
+    is_finished_highlight_video,
     load_or_create_match_config,
 )
 from .fcpxml import export_davinci_fcpxml
@@ -39,7 +41,9 @@ class AddRuleRequest(BaseModel):
 class AnalyzeFolderRequest(BaseModel):
     folder_path: str
     match_id: str
+    selected_videos: Optional[list[str]] = None
     force: bool = False
+    clear_checkpoints: bool = False
 
 
 def _recompute_and_save(draft: MatchDraft, calibration_dir: Path) -> MatchDraft:
@@ -111,7 +115,11 @@ def create_app(
 
         items = []
         for folder in all_known_folders():
-            videos = discover_raw_videos(folder)
+            all_videos = discover_all_videos(folder)
+            raw_videos = discover_raw_videos(folder)
+            goal_cams = [v for v in raw_videos if "goal" in v.lower()]
+            default_selected = [v for v in raw_videos if v not in goal_cams] or raw_videos[:1]
+
             matched = SheetsClient.match_folder_to_sheet_row(folder, match_rows) if match_rows else None
             date_hint, opp_hint = infer_date_and_opponent_from_folder(folder)
             dp = folder / "draft_review.json"
@@ -125,12 +133,16 @@ def create_app(
                 except Exception:
                     pass
 
-            goal_cams = [v for v in videos if "goal" in v.lower()]
-            camera_label = (
-                "Veo (1 file)"
-                if len(videos) == 1
-                else f"Mevo ({len(videos) - len(goal_cams)} main + {len(goal_cams)} goal cam)"
-            )
+            video_items = [
+                {
+                    "path": v,
+                    "selected": v in default_selected,
+                    "is_highlight": is_finished_highlight_video(Path(v).name),
+                    "is_goal_cam": "goal" in v.lower(),
+                }
+                for v in all_videos
+            ]
+
             items.append(
                 {
                     "folder_name": folder.name,
@@ -145,8 +157,8 @@ def create_app(
                         else ""
                     ),
                     "sheet_stats_status": matched.get("statsStatus", "") if matched else "",
-                    "videos": videos,
-                    "camera_label": camera_label,
+                    "videos": raw_videos,
+                    "video_items": video_items,
                     "status": draft_status,
                 }
             )
@@ -180,15 +192,28 @@ def create_app(
                 sheets = SheetsClient(cfg)
                 jobs[job_id]["message"] = f"Loading match context for {body.match_id} from Google Sheets..."
                 ctx = sheets.load_match_context(body.match_id)
-                load_or_create_match_config(folder, match_id=body.match_id)
+                mcfg = load_or_create_match_config(folder, match_id=body.match_id)
+                if body.selected_videos:
+                    mcfg.primary_videos = body.selected_videos
+                    mcfg.camera_setup = "veo" if len(body.selected_videos) == 1 else "mevo"
+                    (folder / "match_config.json").write_text(
+                        mcfg.model_dump_json(indent=2) + "\n", encoding="utf-8"
+                    )
                 jobs[job_id]["message"] = (
                     f"Building NVENC proxies on {cfg.nvme_scratch} & running Gemini video pass "
                     f"(this takes a few minutes — safe to let run)..."
                 )
+
                 def _on_progress(msg: str) -> None:
                     jobs[job_id]["message"] = msg
 
-                draft = analyze_match_folder(folder, ctx, cfg, progress_cb=_on_progress)
+                draft = analyze_match_folder(
+                    folder,
+                    ctx,
+                    cfg,
+                    progress_cb=_on_progress,
+                    clear_checkpoints=body.clear_checkpoints,
+                )
                 flagged = sum(1 for e in draft.events if e.needs_review)
                 jobs[job_id]["state"] = "done"
                 jobs[job_id]["message"] = (

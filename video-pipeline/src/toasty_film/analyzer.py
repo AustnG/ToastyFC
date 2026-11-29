@@ -23,13 +23,19 @@ def build_chunk_prompt(
     chunk: ProxyChunk,
     calibration_guidance: str,
     toasty_kit_override: Optional[str] = None,
+    camera_setup: str = "veo",
+    total_primary_videos: int = 1,
 ) -> str:
     toasty_kit = toasty_kit_override or context.toasty_color
     roster_lines = []
+    gk_names = []
     for p in context.attendees:
         num = f"#{p.number}" if p.number is not None else "#?"
         roster_lines.append(f"  - {p.player_id}: {p.name} ({num}, {p.position})")
+        if "goalkeeper" in p.position.lower() or p.position.lower() == "gk":
+            gk_names.append(f"{p.player_id} ({p.name})")
     roster_block = "\n".join(roster_lines) if roster_lines else "  - (No attendance pre-logged)"
+    gk_hint = ", ".join(gk_names) if gk_names else "the player wearing goalkeeper gloves / positioned in goal"
 
     score_hint = (
         f"Ground-truth full-match final score: {context.toasty_code} {context.toasty_score} - "
@@ -38,13 +44,23 @@ def build_chunk_prompt(
         else "Final score not pre-logged."
     )
 
-    return f"""You are a meticulous soccer/futsal video analyst reviewing a match chunk for Toasty FC ({context.toasty_code}).
+    multi_cam_note = ""
+    if camera_setup == "mevo" and total_primary_videos > 1:
+        multi_cam_note = (
+            "\nMULTI-CAMERA MEVO RULE (CRITICAL): This match has multiple simultaneous cameras "
+            "(e.g. Cam01 and Cam02 pointing toward opposite goals). ONLY log goals, shots, saves, "
+            "blocks, and corners that happen in the CLEARLY VISIBLE GOAL HALF captured by THIS camera. "
+            "Do NOT guess or log events occurring far away at the opposite goal out of clear view—the other camera covers that end!"
+        )
+
+    return f"""You are a meticulous soccer/futsal video analyst reviewing a RAW match video chunk for Toasty FC ({context.toasty_code}).
 
 MATCH CONTEXT:
 - Match ID: {context.match_id} ({context.date}, {context.season_name})
-- Teams: Toasty FC ({context.toasty_code}, jersey color: {toasty_kit} tan/beige or occasional white backup) vs. {context.opponent} ({context.opponent_code}, jersey color: {context.opponent_color})
+- Teams: Toasty FC ({context.toasty_code}, jersey color: {toasty_kit} — note older 2023-2024 seasons may wear red/white; match players visually to roster/keeper) vs. {context.opponent} ({context.opponent_code}, jersey color: {context.opponent_color})
+- Designated Toasty FC Goalkeeper(s): {gk_hint}
 - {score_hint}
-- Chunk window: {int(chunk.start_sec)}s to {int(chunk.end_sec)}s of source file `{chunk.source_video}`. Report timestamps as SECONDS OFFSET FROM THE START OF THIS CHUNK (0 to {int(chunk.end_sec - chunk.start_sec)}).
+- Chunk window: {int(chunk.start_sec)}s to {int(chunk.end_sec)}s of source file `{chunk.source_video}`. Report timestamps as SECONDS OFFSET FROM THE START OF THIS CHUNK (0 to {int(chunk.end_sec - chunk.start_sec)}).{multi_cam_note}
 
 TOASTY FC PLAYERS WHO ATTENDED THIS MATCH (match player_id ONLY from this list):
 {roster_block}
@@ -53,12 +69,19 @@ TOASTY FC PLAYERS WHO ATTENDED THIS MATCH (match player_id ONLY from this list):
 
 WHAT TO DETECT (return a JSON array of event objects ONLY):
 1. Goals (`goal`, `own_goal`) for BOTH teams — include 6s buildup before and 5s celebration after in clip_start_offset/clip_end_offset, identify Toasty scorer & assist (if Toasty goal), and list your best guess of the 5 Toasty player_ids visible on the court (`on_court_ids`) for plus/minus!
-2. Shots on target (`shot_on_target`), Shots off target (`shot_off_target`), Goalkeeper saves (`save`), Blocks (`block`), Fouls (`foul`), Cards (`yellow_card`, `red_card`), Corners (`corner`) for BOTH teams.
-3. Exciting near-misses or key chances (`highlight_chance`) worth keeping in a 5–8 minute traditional soccer highlight reel (skip dead air and routine restarts).
-4. `halftime` whistle / half switch if it occurs in this chunk.
+2. Shots off target (`shot_off_target`) vs Shots on target (`shot_on_target`) for BOTH teams:
+   - `shot_off_target`: shot goes wide, over the crossbar, or hits the back wall/post without entering the goal or requiring a goalkeeper save.
+   - `shot_on_target`: ONLY a shot that would go into the goal and forces the goalkeeper to make a save (emit BOTH `shot_on_target` for shooting team AND `save` for defending team). Do NOT emit a separate `shot_on_target` for a `goal` (goals automatically count as on-target).
+3. Goalkeeper Saves (`save`) for BOTH teams:
+   - ONLY credit `save` to the designated Goalkeeper ({gk_hint}) when defending for Toasty FC. If an outfield player deflects or blocks a shot with their legs/body, log `block` (NOT `save`)!
+4. Corners (`corner`) for BOTH teams:
+   - Watch carefully for play restarting with a corner kick from either corner of the goal line after a deflection behind the end line—futsal games typically have 5–15 corners per team!
+5. Fouls (`foul`), Cards (`yellow_card`, `red_card`), and Blocks (`block`) for BOTH teams:
+   - Watch for referee whistle stoppages followed by a direct/indirect free kick or player collision (`foul`).
+6. Exciting near-misses or key chances (`highlight_chance`) worth keeping in a 5–8 minute traditional soccer highlight reel (skip dead air and routine kick-ins).
+7. `halftime` whistle / half switch if it occurs in this chunk.
 
 STRICT RULES:
-- For `shotsOffTarget` vs `shotsOnTarget`: a shot that misses the goal frame is `shot_off_target`. A shot saved by the keeper is `shot_on_target` (for shooting team) AND a `save` (for defending team). A goal counts as `goal` (do NOT double-emit a separate `shot_on_target` for the same goal).
 - For opponent events, leave `player_id` and `assist_player_id` null.
 - Be honest with `confidence` (0.0 to 1.0). If jersey number or attribution isn't 100% clear, set confidence < 0.90 so the human reviewer verifies that clip!
 
@@ -228,6 +251,7 @@ def analyze_match_folder(
     calibration: Optional[CalibrationStore] = None,
     use_nvenc: Optional[bool] = None,
     progress_cb: Optional[Any] = None,
+    clear_checkpoints: bool = False,
 ) -> MatchDraft:
     """
     Runs the full unattended overnight pass on a match folder:
@@ -251,6 +275,9 @@ def analyze_match_folder(
 
     ckpt_dir = settings.nvme_scratch / match_folder.name / "chunk_results"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
+    if clear_checkpoints:
+        for old_ckpt in ckpt_dir.glob("*.json"):
+            old_ckpt.unlink(missing_ok=True)
 
     all_events: list[MatchEvent] = []
     for v_idx, rel_video in enumerate(cfg.primary_videos, start=1):
@@ -281,7 +308,14 @@ def analyze_match_folder(
                     progress_cb(
                         f"Video {v_idx}/{len(cfg.primary_videos)} · Chunk {c_idx + 1}/{len(chunks)}: uploading & analyzing..."
                     )
-                prompt = build_chunk_prompt(context, chunk, guidance, cfg.toasty_kit_override)
+                prompt = build_chunk_prompt(
+                    context,
+                    chunk,
+                    guidance,
+                    cfg.toasty_kit_override,
+                    camera_setup=cfg.camera_setup,
+                    total_primary_videos=len(cfg.primary_videos),
+                )
                 raw_events = _analyze_chunk_with_gemini(
                     settings, chunk, prompt, ref_images, progress_cb=progress_cb
                 )
