@@ -25,6 +25,7 @@ VS_OPPONENT_PATTERN = re.compile(r"\bvs\.?\s+(.+)$", re.IGNORECASE)
 class PipelineSettings:
     gemini_api_key: str
     gemini_model: str
+    gemini_fallback_models: list[str]
     spreadsheet_id: str
     service_account_json_path: Optional[str]
     nas_root: Path
@@ -50,9 +51,15 @@ class PipelineSettings:
         else:
             load_dotenv()
 
+        fallbacks_raw = os.getenv(
+            "GEMINI_FALLBACK_MODELS", "gemini-3.6-flash,gemini-3.5-flash-lite"
+        )
+        fallbacks = [m.strip() for m in fallbacks_raw.split(",") if m.strip()]
+
         return cls(
             gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-            gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+            gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+            gemini_fallback_models=fallbacks,
             spreadsheet_id=os.getenv(
                 "TOASTY_SPREADSHEET_ID", "1194eXv6isWkB-UYZejnki6I3J25FguxVMJZS26PgdeM"
             ),
