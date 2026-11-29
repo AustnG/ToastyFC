@@ -274,6 +274,7 @@ def test_real_nas_layout_discovery_and_date_matching(tmp_path: Path):
 
     mevo_dir = soccer_root / "2026" / "2026.06.11 - Toasty FC vs Almost Athletic FC"
     mevo_dir.mkdir(parents=True)
+    (mevo_dir / "2026.06.11 - Toasty FC vs Almost Athletic FC Highlights.mp4").write_bytes(b"fake")
     (mevo_dir / "Cam01.MP4").write_bytes(b"fake")
     (mevo_dir / "Cam02.MP4").write_bytes(b"fake")
     (mevo_dir / "Cam03-GoalCam.MP4").write_bytes(b"fake")
