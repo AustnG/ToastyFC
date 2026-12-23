@@ -1,211 +1,289 @@
-export interface Season {
-  id: string;
+export interface FormatItem {
+  formatId: string;
   name: string;
-  startDate?: string;
-  endDate?: string;
-  division?: string;
-  playersRostered?: number;
-  // Private admin-only fields (stripped from public toasty-data.json)
-  perPlayerFee?: number;
-  teamFee?: number;
-  amountPaid?: number;
-  overview?: string;
+  playersOnField: number | null;
+  halfMinutes: number | null;
+  halves: number | null;
+  winPoints: number;
+  drawPoints: number;
+  surface?: string;
 }
 
-export interface Player {
-  id: string;
+export interface CompetitionItem {
+  competitionId: string;
   name: string;
-  number?: number;
-  position?: 'Goalkeeper' | 'Defender' | 'Midfielder' | 'Forward' | string;
-  imageUrl?: string;
-  bio: string;
-  goals?: number;
-  assists?: number;
-  matchesPlayed?: number;
-  cleanSheets?: number; // For Goalkeepers
-  saves?: number;       // Goalkeeper saves
-  goalsAllowed?: number;// Goalkeeper goals conceded
-  isCaptain?: boolean;
-  // Extended fields:
-  age?: number;         // Public computed age (raw dateOfBirth stripped from public JSON)
-  dateOfBirth?: string; // Private admin-only field
+  shortName?: string;
+  formatId?: string;
+  organizerUrl?: string;
+  notes?: string;
+}
+
+export interface VenueItem {
+  venueId: string;
+  name: string;
+  city?: string;
+  indoor: boolean;
+}
+
+export interface OpponentItem {
+  opponentId: string;
+  name: string;
+  shortName: string;
+  primaryColor?: string;
+  secondaryColor?: string;
+  rivalryLevel: string;
+  notes?: string;
+}
+
+export interface MetricDefinition {
+  metricKey: string;
+  label: string;
+  category?: string;
+  scope?: string;
+  unit?: string;
+  higherIsBetter: boolean;
+  description?: string;
+}
+
+export interface PlayerRecord {
+  playerId: string;
+  slug: string;
+  name: string;
+  shortName: string;
+  preferredFoot?: string;
   height?: string;
   birthplace?: string;
   nationality?: string;
-  seasons?: string[]; // Player history over time (e.g. ['2025 Spring', '2026 SKY Summer'])
-  skills?: PlayerSkills; // Optional FIFA style skills rating
-  // Extended seasonal stats:
-  plusMinus?: number;
-  fouls?: number;
-  yellows?: number;
-  reds?: number;
-  potm?: number;
-  shots?: number;          // Legacy alias for shotsOffTarget
-  shotsOffTarget?: number; // Shots off target
-  shotsOnTarget?: number;  // Shots on target
-  totalShots?: number;     // shotsOffTarget + shotsOnTarget
-  blocks?: number;
+  bio?: string;
+  active: boolean;
 }
 
-export interface RosterEntry {
-  id: string;
-  seasonId?: string;
+export interface SeasonRecord {
+  seasonId: string;
+  name: string;
+  competitionId?: string;
+  competitionName?: string;
+  division?: string;
+  startDate?: string;
+  endDate?: string;
+  status: string;
+  overview?: string;
+}
+
+export interface RosterRecord {
+  rosterId: string;
+  seasonId: string;
   seasonName?: string;
-  season?: string; // backwards compatibility alias
   playerId: string;
   playerName?: string;
-  number: number;
-  imageUrl: string;
-  position: 'Goalkeeper' | 'Defender' | 'Midfielder' | 'Forward' | string;
-  isCaptain?: boolean;
+  defaultNumber?: string;
+  primaryPosition?: string;
+  isCaptain: boolean;
+  photoMediaId?: string;
+  skills: {
+    pace: number | null;
+    shooting: number | null;
+    passing: number | null;
+    dribbling: number | null;
+    defending: number | null;
+    physical: number | null;
+  };
+  seasonTraits?: string;
 }
 
-export interface PlayerSkills {
-  pace: number;      // PAC: Speed & acceleration
-  shooting: number;  // SHO: Shooting accuracy & power
-  passing: number;   // PAS: Short/long passing, crossing
-  dribbling: number; // DRI: Agility, ball control
-  defending: number; // DEF: Interceptions, tackling, positioning
-  physical: number;  // PHY: Stamina, strength, aggression
-}
-
-export interface StatMetric {
-  toasty: number;
-  opponent: number;
-}
-
-export interface TeamMatchStats {
-  goals: StatMetric;
-  assists?: StatMetric;
-  shots: StatMetric;           // Legacy alias for shotsOffTarget
-  shotsOffTarget?: StatMetric; // Shots off target
-  shotsOnTarget: StatMetric;   // Shots on target
-  totalShots?: StatMetric;     // shotsOffTarget + shotsOnTarget
-  blocks: StatMetric;
-  fouls: StatMetric;
-  redCards: StatMetric;
-  yellowCards: StatMetric;
-  saves: StatMetric;
-  corners?: StatMetric; // Corners tracked for both teams
-}
-
-export type MatchStatsStatus =
-  | 'Scheduled'
-  | 'Result Only'
-  | 'Video Only'
-  | 'Full Stats'
-  | 'Forfeit';
-
-export interface Match {
-  id: string;
-  seasonId?: string;
+export interface MatchRecord {
+  matchId: string;
+  seasonId: string;
   seasonName?: string;
-  season?: string; // backwards compatibility alias (e.g. "2026 SKY Summer")
   date: string;
-  time: string;
-  opponent: string;
-  opponentColor?: string;
-  type:
-    | 'Season'
-    | 'Quarter-Final'
-    | 'Semi-Final'
-    | 'Final'
-    | 'Tournament'
-    | 'Consolation'
-    | 'League'
-    | 'Cup'
-    | 'Friendly'
-    | string;
-  status: 'Upcoming' | 'Completed' | 'Canceled' | string;
-  statsStatus?: MatchStatsStatus;
-  ownGoalsFor?: number;
-  notes?: string;
-  location: string;
-  toastyScore?: number;
-  opponentScore?: number;
+  time?: string;
+  opponentId?: string;
+  opponentName: string;
+  venueId?: string;
+  matchType: string;
+  status: string;
+  statsStatus: string;
+  toastyScore: number | null;
+  opponentScore: number | null;
+  ownGoalsFor: number | null;
+  potmPlayerId?: string;
   summary?: string;
-  goalsScoredBy?: string[]; // Basic array of scorer names
-  assistsBy?: string[]; // Basic array of playmaker names who assisted
-  goalScorersDetails?: string;
-  opponentGoalScorersDetails?: string;
-  playerOfTheMatch?: string; // MOTM player name
-  youtubeUrl?: string; // Link to YouTube highlights
-  stats?: TeamMatchStats; // Detailed match statistics
+  recapNotes?: string;
+  turningPoint?: string;
+  potmReason?: string;
 }
 
-export interface MatchEvent {
+export interface TeamMatchStatRecord {
+  matchId: string;
+  team: string;
+  goals: number | null;
+  shotsOffTarget: number | null;
+  shotsOnTarget: number | null;
+  blocks: number | null;
+  fouls: number | null;
+  yellows: number | null;
+  reds: number | null;
+  saves: number | null;
+  corners: number | null;
+  verified: boolean;
+}
+
+export interface PlayerMatchStatRecord {
+  matchId: string;
+  playerId: string;
+  playerName?: string;
+  matchNumber?: string;
+  positionPlayed?: string;
+  minutesPlayed: number | null;
+  goals: number | null;
+  assists: number | null;
+  shotsOffTarget: number | null;
+  shotsOnTarget: number | null;
+  blocks: number | null;
+  plusMinus: number | null;
+  fouls: number | null;
+  yellows: number | null;
+  reds: number | null;
+  potm: boolean;
+  saves: number | null;
+  goalsAllowed: number | null;
+  cleanSheet: boolean;
+  verified: boolean;
+}
+
+export interface MatchEventRecord {
   eventId: string;
   matchId: string;
-  half: string;
-  videoTime: string;
-  matchMinute?: number;
+  half: number | null;
+  videoTime?: string;
+  matchMinute?: string;
   eventType: string;
-  team: 'toasty' | 'opponent' | string;
+  team?: string;
   playerId?: string;
   assistPlayerId?: string;
-  onCourtIds?: string[];
+  onCourtIds?: string;
+  zone?: string;
   keepInHighlight: boolean;
   starForShorts: boolean;
+  verified: boolean;
   notes?: string;
 }
 
-export interface NewsItem {
-  id: string;
-  date: string;
-  title: string;
-  summary: string;
-  content: string;
-  imageUrl: string;
-  author?: string; // removed from active sheet; optional for backwards compatibility
-}
-
-export interface GalleryItem {
-  id: string;
-  date: string;
-  eventName: string;
-  imageUrl: string;
-  caption: string;
-}
-
-export interface SheetConfig {
-  spreadsheetId: string;
-  apiKey: string;
-  isConfigured: boolean;
-}
-
-export interface MatchStats {
-  id?: string; // e.g. "m2_p1" (optional/generated on the fly)
+export interface ExtendedStatRecord {
   matchId: string;
-  gameName?: string;
-  playerId: string;
-  playerName: string;
-  present?: boolean; // optional: true if player is present in this match
+  scope: string;
+  entityId: string;
+  metricKey: string;
+  value: number | null;
+  verified: boolean;
+}
+
+export interface StoryRecord {
+  storyId: string;
+  date: string;
+  storyType: string;
+  matchId?: string;
+  seasonId?: string;
+  title: string;
+  summary?: string;
+  content?: string;
+  coverMediaId?: string;
+  source?: string;
+  status: string;
+}
+
+export interface MediaRecord {
+  mediaId: string;
+  mediaType: string;
+  date?: string;
+  matchId?: string;
+  seasonId?: string;
+  playerId?: string;
+  storageSource?: string;
+  url: string;
+  title?: string;
+  caption?: string;
+  featured: boolean;
+}
+
+export interface AwardRecord {
+  awardId: string;
+  date?: string;
+  seasonId?: string;
+  matchId?: string;
+  playerId?: string;
+  category?: string;
+  title: string;
+  valueOrScore?: string;
+  notes?: string;
+}
+
+export interface ToastySnapshot {
+  schemaVersion: number;
+  generatedAt: string;
+  formats: FormatItem[];
+  competitions: CompetitionItem[];
+  venues: VenueItem[];
+  opponents: OpponentItem[];
+  metricDefinitions: MetricDefinition[];
+  players: PlayerRecord[];
+  seasons: SeasonRecord[];
+  roster: RosterRecord[];
+  matches: MatchRecord[];
+  teamMatchStats: TeamMatchStatRecord[];
+  playerMatchStats: PlayerMatchStatRecord[];
+  matchEvents: MatchEventRecord[];
+  extendedStats: ExtendedStatRecord[];
+  stories: StoryRecord[];
+  media: MediaRecord[];
+  awards: AwardRecord[];
+}
+
+export interface PlayerAggregatedStats {
+  player: PlayerRecord;
+  number: string;
+  position: string;
+  isCaptain: boolean;
+  photoUrl?: string;
+  seasonsPlayed: number;
+  appearances: number;
+  fullStatsApps: number;
   goals: number;
   assists: number;
-  shots: number;           // Legacy alias for shotsOffTarget
-  shotsOffTarget?: number; // Shots off target
+  points: number;
   shotsOnTarget: number;
-  totalShots?: number;     // shotsOffTarget + shotsOnTarget
+  shotsOffTarget: number;
+  totalShots: number;
+  shotAccuracy: number | null;
   blocks: number;
-  saves?: number; // Goalkeepers
-  goalsAllowed?: number; // Goalkeepers
   plusMinus: number;
   fouls: number;
   yellows: number;
   reds: number;
-  potm: boolean;
-  cleanSheet: boolean;
+  potmCount: number;
+  saves: number;
+  goalsAllowed: number;
+  cleanSheets: number;
+  goalsPerGame: number;
+  assistsPerGame: number;
+  blocksPerGame: number;
+  savesPerGame: number;
 }
 
-export interface ToastyDataset {
-  schemaVersion: number;
-  generatedAt: string;
-  players: Player[];
-  seasons: Season[];
-  roster: RosterEntry[];
-  matches: Match[];
-  playerMatchStats: MatchStats[];
-  matchEvents?: MatchEvent[];
-  news: NewsItem[];
-  gallery: GalleryItem[];
+export interface RivalrySummary {
+  opponentId: string;
+  name: string;
+  shortName: string;
+  primaryColor?: string;
+  rivalryLevel: string;
+  matchesPlayed: number;
+  wins: number;
+  draws: number;
+  losses: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDiff: number;
+  winRate: number;
+  lastFive: ('W' | 'D' | 'L')[];
+  lastPlayedDate: string;
 }
