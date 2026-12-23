@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T15:09:11.366Z",
+  "generatedAt": "2026-12-23T14:52:29.360Z",
   "players": [
     {
       "id": "p1",
@@ -33,7 +33,7 @@
       "id": "p4",
       "name": "David Parra",
       "bio": "",
-      "age": 29,
+      "age": 30,
       "height": "5'8\"",
       "birthplace": "Indianapolis, IN",
       "nationality": "United States"
@@ -274,6 +274,16 @@
     {
       "id": "p40",
       "name": "Donny Smith",
+      "bio": ""
+    },
+    {
+      "id": "p41",
+      "name": "Daudi Kaburu",
+      "bio": ""
+    },
+    {
+      "id": "p42",
+      "name": "Kilubi 'Noei' Nyanyoji",
       "bio": ""
     }
   ],
@@ -1777,7 +1787,7 @@
       "season": "2026 Winter - BG Futsal",
       "playerId": "p1",
       "playerName": "Austin Greer",
-      "number": 0,
+      "number": 6,
       "isCaptain": true,
       "position": "Midfielder",
       "imageUrl": ""
@@ -1791,7 +1801,7 @@
       "playerName": "Goran Omerdic",
       "number": 0,
       "isCaptain": false,
-      "position": "Midfielder",
+      "position": "Goalkeeper",
       "imageUrl": ""
     },
     {
@@ -1815,7 +1825,7 @@
       "playerName": "David Parra",
       "number": 0,
       "isCaptain": false,
-      "position": "Midfielder",
+      "position": "Defender",
       "imageUrl": ""
     },
     {
@@ -1827,7 +1837,7 @@
       "playerName": "Clay Pendleton",
       "number": 0,
       "isCaptain": false,
-      "position": "Midfielder",
+      "position": "Defender",
       "imageUrl": ""
     },
     {
@@ -1839,23 +1849,11 @@
       "playerName": "Eric Bowers",
       "number": 0,
       "isCaptain": false,
-      "position": "Midfielder",
+      "position": "Forward",
       "imageUrl": ""
     },
     {
       "id": "r123",
-      "seasonId": "s12",
-      "seasonName": "2026 Winter - BG Futsal",
-      "season": "2026 Winter - BG Futsal",
-      "playerId": "p14",
-      "playerName": "Dan Williams",
-      "number": 0,
-      "isCaptain": false,
-      "position": "Midfielder",
-      "imageUrl": ""
-    },
-    {
-      "id": "r124",
       "seasonId": "s12",
       "seasonName": "2026 Winter - BG Futsal",
       "season": "2026 Winter - BG Futsal",
@@ -1867,7 +1865,7 @@
       "imageUrl": ""
     },
     {
-      "id": "r125",
+      "id": "r124",
       "seasonId": "s12",
       "seasonName": "2026 Winter - BG Futsal",
       "season": "2026 Winter - BG Futsal",
@@ -1875,7 +1873,19 @@
       "playerName": "AJ Ray",
       "number": 0,
       "isCaptain": false,
-      "position": "Midfielder",
+      "position": "Defender",
+      "imageUrl": ""
+    },
+    {
+      "id": "r125",
+      "seasonId": "s12",
+      "seasonName": "2026 Winter - BG Futsal",
+      "season": "2026 Winter - BG Futsal",
+      "playerId": "p36",
+      "playerName": "Imran Karamov",
+      "number": 0,
+      "isCaptain": false,
+      "position": "Defender",
       "imageUrl": ""
     },
     {
@@ -1883,8 +1893,8 @@
       "seasonId": "s12",
       "seasonName": "2026 Winter - BG Futsal",
       "season": "2026 Winter - BG Futsal",
-      "playerId": "p36",
-      "playerName": "Imran Karamov",
+      "playerId": "p40",
+      "playerName": "Donny Smith",
       "number": 0,
       "isCaptain": false,
       "position": "Midfielder",
@@ -1895,11 +1905,23 @@
       "seasonId": "s12",
       "seasonName": "2026 Winter - BG Futsal",
       "season": "2026 Winter - BG Futsal",
-      "playerId": "p40",
-      "playerName": "Donny Smith",
+      "playerId": "p41",
+      "playerName": "Daudi Kaburu",
       "number": 0,
       "isCaptain": false,
-      "position": "Midfielder",
+      "position": "Forward",
+      "imageUrl": ""
+    },
+    {
+      "id": "r128",
+      "seasonId": "s12",
+      "seasonName": "2026 Winter - BG Futsal",
+      "season": "2026 Winter - BG Futsal",
+      "playerId": "p42",
+      "playerName": "Kilubi 'Noei' Nyanyoji",
+      "number": 0,
+      "isCaptain": false,
+      "position": "Forward",
       "imageUrl": ""
     }
   ],
@@ -6397,6 +6419,67 @@
       "location": "F.O. Moxley Community Center",
       "toastyScore": 5,
       "opponentScore": 3
+    },
+    {
+      "id": "m95",
+      "seasonId": "s12",
+      "seasonName": "2026 Winter - BG Futsal",
+      "season": "2026 Winter - BG Futsal",
+      "date": "2026-12-06",
+      "time": "17:00",
+      "opponent": "RPG FC",
+      "type": "Season",
+      "status": "Completed",
+      "statsStatus": "Result Only",
+      "location": "F.O. Moxley Community Center",
+      "opponentColor": "#ae0000",
+      "toastyScore": 5,
+      "opponentScore": 6
+    },
+    {
+      "id": "m96",
+      "seasonId": "s12",
+      "seasonName": "2026 Winter - BG Futsal",
+      "season": "2026 Winter - BG Futsal",
+      "date": "2026-12-13",
+      "time": "15:00",
+      "opponent": "Royal FC",
+      "type": "Season",
+      "status": "Completed",
+      "statsStatus": "Result Only",
+      "location": "F.O. Moxley Community Center",
+      "opponentColor": "#000000",
+      "toastyScore": 11,
+      "opponentScore": 1
+    },
+    {
+      "id": "m97",
+      "seasonId": "s12",
+      "seasonName": "2026 Winter - BG Futsal",
+      "season": "2026 Winter - BG Futsal",
+      "date": "2026-12-20",
+      "time": "14:00",
+      "opponent": "Armadillos FC",
+      "type": "Season",
+      "status": "Completed",
+      "statsStatus": "Forfeit",
+      "location": "F.O. Moxley Community Center",
+      "toastyScore": 2,
+      "opponentScore": 0,
+      "summary": "*Forfeit - no film"
+    },
+    {
+      "id": "m98",
+      "seasonId": "s12",
+      "seasonName": "2026 Winter - BG Futsal",
+      "season": "2026 Winter - BG Futsal",
+      "date": "",
+      "time": "",
+      "opponent": "Real Sociedad Jr",
+      "type": "Quarter-Final",
+      "status": "Upcoming",
+      "statsStatus": "Scheduled",
+      "location": "F.O. Moxley Community Center"
     }
   ],
   "playerMatchStats": [

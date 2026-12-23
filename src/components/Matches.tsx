@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Match, Player, MatchStats, Season } from '../types';
 import {
   Calendar,
+  CalendarPlus,
   MapPin,
   ChevronDown,
   ChevronUp,
@@ -16,12 +17,23 @@ import {
   X,
   PlusCircle,
   Star,
-  Shield
+  Shield,
+  Copy,
+  Check,
+  ExternalLink
 } from 'lucide-react';
 import { compareDatesAsc, compareDatesDesc, formatDateDisplay } from '../lib/dateUtils';
 
 const CLUB_LOGO_URL =
   'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpr_-jtzGa9qA4MOAbwPfBKXsXw5PdEbejZINByEzJLOjUrf-T0RvqBKaqcR7mJH5IfHY6okFTBalO-EAvvT_IqZNpvT8DEKsHkgB75tZ5GeAUriRR0WNYXohCcbnkWwD8qyBT3R3aLGpwIWIApdBB-IVqgfcnOibDUUEpqEBuCZjM2DIWICY1ojvPCwU/s98/2025_Logo_rounded.png';
+
+const ICS_FEED_HTTPS = 'https://toastyfc.com/schedule.ics';
+const ICS_FEED_WEBCAL = 'webcal://toastyfc.com/schedule.ics';
+const GOOGLE_CALENDAR_SUBSCRIBE_URL =
+  'https://calendar.google.com/calendar/render?cid=d8625b6ae82fe750e15154d20b52767fc9cf840dd528236cfa888072a7f0d62c%40group.calendar.google.com';
+const OUTLOOK_SUBSCRIBE_URL = `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(
+  ICS_FEED_HTTPS
+)}&name=${encodeURIComponent('Toasty FC')}`;
 
 const formatTo12Hour = (timeStr?: string): string => {
   if (!timeStr) return '';
@@ -70,6 +82,30 @@ export const Matches: React.FC<MatchesProps> = ({
   const [expandedMatchId, setExpandedMatchId] = useState<string | null>(null);
   const [editingMatchId, setEditingMatchId] = useState<string | null>(null);
   const [tempStats, setTempStats] = useState<MatchStats[]>([]);
+  const [calMenuOpen, setCalMenuOpen] = useState<boolean>(false);
+  const [copiedFeed, setCopiedFeed] = useState<boolean>(false);
+  const calMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!calMenuOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (calMenuRef.current && !calMenuRef.current.contains(event.target as Node)) {
+        setCalMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [calMenuOpen]);
+
+  const handleCopyCalendarFeed = async () => {
+    try {
+      await navigator.clipboard.writeText(ICS_FEED_HTTPS);
+      setCopiedFeed(true);
+      setTimeout(() => setCopiedFeed(false), 2000);
+    } catch {
+      window.prompt('Copy Toasty FC calendar feed URL:', ICS_FEED_HTTPS);
+    }
+  };
 
   const startEditing = (matchId: string) => {
     const match = matches.find(m => m.id === matchId);
@@ -239,7 +275,7 @@ export const Matches: React.FC<MatchesProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto">
           {seasons && activeSeason && onSeasonChange && (
             <div className="flex items-center gap-2 bg-white border border-toasty-border rounded-lg px-3 py-2">
               <CalendarDays size={14} className="text-toasty-red shrink-0" />
@@ -260,6 +296,85 @@ export const Matches: React.FC<MatchesProps> = ({
               </select>
             </div>
           )}
+
+          {/* Subscribe to Calendar Dropdown (Apple, Google, Outlook, .ics) */}
+          <div className="relative" ref={calMenuRef}>
+            <button
+              type="button"
+              id="matches-calendar-subscribe-btn"
+              onClick={() => setCalMenuOpen(prev => !prev)}
+              className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white hover:bg-zinc-50 border border-toasty-border rounded-lg px-3.5 py-2 text-xs font-semibold text-zinc-800 transition-colors cursor-pointer"
+              aria-expanded={calMenuOpen}
+              aria-haspopup="menu"
+            >
+              <CalendarPlus size={14} className="text-toasty-red shrink-0" />
+              <span>Sync Calendar</span>
+              <ChevronDown
+                size={13}
+                className={`text-zinc-400 transition-transform ${calMenuOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {calMenuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 mt-2 w-64 bg-white border border-toasty-border rounded-xl shadow-lg p-2 z-30 space-y-1"
+              >
+                <div className="px-2.5 py-1.5 border-b border-zinc-100">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-semibold">
+                    Auto-Updating Schedule
+                  </p>
+                  <p className="text-[11px] text-zinc-500 mt-0.5">
+                    Includes kickoffs and final scores.
+                  </p>
+                </div>
+
+                <a
+                  href={ICS_FEED_WEBCAL}
+                  onClick={() => setCalMenuOpen(false)}
+                  className="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-zinc-800 hover:bg-zinc-100 transition-colors"
+                >
+                  <span>Apple Calendar (iPhone / Mac)</span>
+                  <ExternalLink size={12} className="text-zinc-400" />
+                </a>
+
+                <a
+                  href={GOOGLE_CALENDAR_SUBSCRIBE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setCalMenuOpen(false)}
+                  className="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-zinc-800 hover:bg-zinc-100 transition-colors"
+                >
+                  <span>Google Calendar</span>
+                  <ExternalLink size={12} className="text-zinc-400" />
+                </a>
+
+                <a
+                  href={OUTLOOK_SUBSCRIBE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setCalMenuOpen(false)}
+                  className="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-zinc-800 hover:bg-zinc-100 transition-colors"
+                >
+                  <span>Microsoft Outlook</span>
+                  <ExternalLink size={12} className="text-zinc-400" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyCalendarFeed}
+                  className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer border-t border-zinc-100 mt-1 pt-2"
+                >
+                  <span>{copiedFeed ? 'Copied .ics Feed URL!' : 'Copy .ics Feed URL'}</span>
+                  {copiedFeed ? (
+                    <Check size={13} className="text-emerald-600" />
+                  ) : (
+                    <Copy size={12} className="text-zinc-400" />
+                  )}
+                </button>
+              </div>
+            )}
+          </div>
 
           <div className="bg-toasty-subtle border border-toasty-border p-1 rounded-lg flex">
             {['All', 'Upcoming', 'Completed'].map(f => (

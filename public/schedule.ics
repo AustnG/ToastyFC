@@ -1,0 +1,1405 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Toasty FC//Match Schedule//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Toasty FC
+X-WR-CALDESC:Official Toasty FC match schedule and final scores (toastyfc.c
+ om)
+X-WR-TIMEZONE:America/Chicago
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+X-LIC-LOCATION:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:toastyfc-match-m1@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20221106T190000
+DTEND;TZID=America/Chicago:20221106T200000
+SUMMARY:Toasty FC vs. Chapines FC [7-4 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m1
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m2@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20221112T170000
+DTEND;TZID=America/Chicago:20221112T180000
+SUMMARY:Toasty FC vs. Semline [4-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m2
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m3@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20221119T170000
+DTEND;TZID=America/Chicago:20221119T180000
+SUMMARY:Toasty FC vs. Mighty Kicks [13-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m3
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m4@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20221203T170000
+DTEND;TZID=America/Chicago:20221203T180000
+SUMMARY:Toasty FC vs. Sonsonate Jr [6-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m4
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m5@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20221210T200000
+DTEND;TZID=America/Chicago:20221210T210000
+SUMMARY:Toasty FC vs. IZR [8-4 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m5
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m6@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20221217T200000
+DTEND;TZID=America/Chicago:20221217T210000
+SUMMARY:Toasty FC vs. Podrinje [3-3 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m6
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m7@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230107T210000
+DTEND;TZID=America/Chicago:20230107T220000
+SUMMARY:Toasty FC vs. Los Bears [3-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m7
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m8@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230115T180000
+DTEND;TZID=America/Chicago:20230115T190000
+SUMMARY:Toasty FC vs. Bosna Jr [7-6 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m8
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m9@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230121T180000
+DTEND;TZID=America/Chicago:20230121T190000
+SUMMARY:Toasty FC vs. BG United [4-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m9
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m10@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230128T180000
+DTEND;TZID=America/Chicago:20230128T190000
+SUMMARY:Quarter-Final: Toasty FC vs. Los Bears [0-5 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2022 Winter - BG Futsal\nType: Quarter-Final\nNotes: 3v
+ 6\nMatch Center: https://toastyfc.com\nMatch ID: m10
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m11@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230211T170000
+DTEND;TZID=America/Chicago:20230211T180000
+SUMMARY:Toasty FC vs. Semline [5-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m11
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m12@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230219T160000
+DTEND;TZID=America/Chicago:20230219T170000
+SUMMARY:Toasty FC vs. BVR [7-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m12
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m13@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230225T170000
+DTEND;TZID=America/Chicago:20230225T180000
+SUMMARY:Toasty FC vs. Zuki #1 [4-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m13
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m14@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230305T180000
+DTEND;TZID=America/Chicago:20230305T190000
+SUMMARY:Toasty FC vs. Sonsonate [4-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m14
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m15@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230311T170000
+DTEND;TZID=America/Chicago:20230311T180000
+SUMMARY:Toasty FC vs. IZR [5-4 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m15
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m16@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230318T170000
+DTEND;TZID=America/Chicago:20230318T180000
+SUMMARY:Toasty FC vs. MK BG [2-0 W(F)]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Season\nNotes: *Forfeit\
+ nMatch Center: https://toastyfc.com\nMatch ID: m16
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m17@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230325T190000
+DTEND;TZID=America/Chicago:20230325T200000
+SUMMARY:Toasty FC vs. Los Chapitos [2-5 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m17
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m18@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230402T160000
+DTEND;TZID=America/Chicago:20230402T170000
+SUMMARY:Quarter-Final: Toasty FC vs. Veteranos [7-4 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Quarter-Final\nMatch Cen
+ ter: https://toastyfc.com\nMatch ID: m18
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m19@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230415T190000
+DTEND;TZID=America/Chicago:20230415T200000
+SUMMARY:Semi-Final: Toasty FC vs. La Bandera [9-5 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Semi-Final\nMatch Center
+ : https://toastyfc.com\nMatch ID: m19
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m20@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20230416T170000
+DTEND;TZID=America/Chicago:20230416T180000
+SUMMARY:Final: Toasty FC vs. Semline [4-0 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Spring - BG Futsal\nType: Final\nHighlights: https
+ ://www.youtube.com/watch?v=ojE5Q95Rkc0&ab_channel=ToastyFC\nMatch Center: 
+ https://toastyfc.com\nMatch ID: m20
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m21@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20231104T170000
+DTEND;TZID=America/Chicago:20231104T180000
+SUMMARY:Toasty FC vs. Semline [9-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Austin Greer\nNotes: Semline (OG) 38'\, Cam 02 [TS : 31.13] - Jeton\n
+ Highlights: https://www.youtube.com/watch?v=yzG6RuOKF1k&ab_channel=ToastyF
+ C\nMatch Center: https://toastyfc.com\nMatch ID: m21
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m22@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20231112T190000
+DTEND;TZID=America/Chicago:20231112T200000
+SUMMARY:Toasty FC vs. Motozintla Chiapaz [8-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Zac Lechler\nNotes: Austin - Cam 02: 36.28 - 38\nHighlights: https://
+ www.youtube.com/watch?v=9JScLbJVhjs&ab_channel=ToastyFC\nMatch Center: htt
+ ps://toastyfc.com\nMatch ID: m22
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m23@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20231119T170000
+DTEND;TZID=America/Chicago:20231119T180000
+SUMMARY:Toasty FC vs. Traviesos FC [3-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Austin Greer\nHighlights: https://www.youtube.com/watch?v=ypEgz8WOWmo
+ &ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m23
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m24@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20231203T160000
+DTEND;TZID=America/Chicago:20231203T170000
+SUMMARY:Toasty FC vs. Bosanceros [8-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Dan Williams\nHighlights: https://www.youtube.com/watch?v=Uf2GqD7umkM
+ &ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m24
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m25@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20231209T200000
+DTEND;TZID=America/Chicago:20231209T210000
+SUMMARY:Toasty FC vs. Los Bears [5-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Austin Greer\nHighlights: https://www.youtube.com/watch?v=ILJoS8FkgDw
+ &ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m25
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m26@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20231216T180000
+DTEND;TZID=America/Chicago:20231216T190000
+SUMMARY:Toasty FC vs. Bosna Jr [3-10 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Opponent: Blk Shoes white socks\nNotes: ***26.48***\nHighlights: http
+ s://www.youtube.com/watch?v=oHXL9IqVeFQ&ab_channel=ToastyFC\nMatch Center:
+  https://toastyfc.com\nMatch ID: m26
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m27@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240107T200000
+DTEND;TZID=America/Chicago:20240107T210000
+SUMMARY:Toasty FC vs. Mayan Boys [2-0 W(F)]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nNotes: *Forfeit 
+ // 11:33 Bowers Miss\nMatch Center: https://toastyfc.com\nMatch ID: m27
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m28@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240113T170000
+DTEND;TZID=America/Chicago:20240113T180000
+SUMMARY:Toasty FC vs. Los Chapitos [4-12 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Opponent: LC #4\nNotes: 5.53 left in 2nd half\nHighlights: https://ww
+ w.youtube.com/watch?v=BEnTVBuPTdA&ab_channel=ToastyFC\nMatch Center: https
+ ://toastyfc.com\nMatch ID: m28
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m29@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240121T190000
+DTEND;TZID=America/Chicago:20240121T200000
+SUMMARY:Toasty FC vs. Sonsonate FC [3-7 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Opponent: SFC #0\nHighlights: https://www.youtube.com/watch?v=rOELr0u
+ 007Q&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m2
+ 9
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m30@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240128T180000
+DTEND;TZID=America/Chicago:20240128T190000
+SUMMARY:Quarter-Final: Toasty FC vs. Semline [3-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Quarter-Final\nPlayer of
+  the Match: Austin Greer\nNotes: 4v5\nHighlights: https://www.youtube.com/
+ watch?v=9Zqm8ueK3hQ&ab_channel=ToastyFC\nMatch Center: https://toastyfc.co
+ m\nMatch ID: m30
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m31@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240204T190000
+DTEND;TZID=America/Chicago:20240204T200000
+SUMMARY:Semi-Final: Toasty FC vs. Bosna Jr [1-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2023 Winter - BG Futsal\nType: Semi-Final\nPlayer of th
+ e Match: Opponent: BJR Lions\nNotes: 1v4\nHighlights: https://www.youtube.
+ com/watch?v=5el08yrv42s&ab_channel=ToastyFC\nMatch Center: https://toastyf
+ c.com\nMatch ID: m31
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m32@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240217T170000
+DTEND;TZID=America/Chicago:20240217T180000
+SUMMARY:Toasty FC vs. Traviesos FC [7-7 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: TFC #96\nHighlights: https://www.youtube.com/watch?v=-ludTZ7KnDk&ab_c
+ hannel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m32
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m33@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240224T170000
+DTEND;TZID=America/Chicago:20240224T180000
+SUMMARY:Toasty FC vs. Bosanceros [3-5 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Opponent: BSC (Red Bottom Shoes)\nHighlights: https://www.youtube.com
+ /watch?v=_5P6KsylXos&ab_channel=ToastyFC\nMatch Center: https://toastyfc.c
+ om\nMatch ID: m33
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m34@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240302T170000
+DTEND;TZID=America/Chicago:20240302T180000
+SUMMARY:Toasty FC vs. Magic Moments [6-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Austin Greer\nHighlights: https://www.youtube.com/watch?v=qtk9-UJbo-M
+ &ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m34
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m35@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240316T180000
+DTEND;TZID=America/Chicago:20240316T190000
+SUMMARY:Toasty FC vs. C.D Olimpia [2-0 W(F)]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Season\nNotes: *Forfeit\
+ nMatch Center: https://toastyfc.com\nMatch ID: m35
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m36@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240317T140000
+DTEND;TZID=America/Chicago:20240317T150000
+SUMMARY:Toasty FC vs. Motozintla Chiapaz [2-0 W(F)]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Season\nNotes: *Forfeit\
+ nMatch Center: https://toastyfc.com\nMatch ID: m36
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m37@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240324T160000
+DTEND;TZID=America/Chicago:20240324T170000
+SUMMARY:Toasty FC vs. Atletico Colon [2-2 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Goran Omerdic\nNotes: *Find ATC foul in first half?\nHighlights: http
+ s://www.youtube.com/watch?v=7TuXqNbhuyI&ab_channel=ToastyFC\nMatch Center:
+  https://toastyfc.com\nMatch ID: m37
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m38@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240407T190000
+DTEND;TZID=America/Chicago:20240407T200000
+SUMMARY:Toasty FC vs. IZR [3-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Niko Jokic\nNotes: Cam 01.12 \; )\nHighlights: https://www.youtube.co
+ m/watch?v=sT8K0WOEoII&ab_channel=ToastyFC\nMatch Center: https://toastyfc.
+ com\nMatch ID: m38
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m39@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240413T170000
+DTEND;TZID=America/Chicago:20240413T180000
+SUMMARY:Quarter-Final: Toasty FC vs. RPG FC [4-4 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Quarter-Final\nPlayer of
+  the Match: Zac Lechler\nNotes: 4v5 (7-6 PKs) // Alex Jump @19:20\nHighlig
+ hts: https://www.youtube.com/watch?v=RhjWQwnuLfQ&ab_channel=ToastyFC\nMatc
+ h Center: https://toastyfc.com\nMatch ID: m39
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m40@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240420T170000
+DTEND;TZID=America/Chicago:20240420T180000
+SUMMARY:Semi-Final: Toasty FC vs. Atletico Colon [3-5 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Spring - BG Futsal\nType: Semi-Final\nPlayer of th
+ e Match: Opponent: ATC #17\nNotes: 3v4\nHighlights: https://www.youtube.co
+ m/watch?v=KVaxPpAd4K0&ab_channel=ToastyFC\nMatch Center: https://toastyfc.
+ com\nMatch ID: m40
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m41@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240606T130000
+DTEND;TZID=America/Chicago:20240606T140000
+SUMMARY:Tournament: Toasty FC vs. London HS White [10-0 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2024 Summer - 3v3 Live\nType: Tournament\nPlayer of the
+  Match: David Parra\nHighlights: https://www.youtube.com/watch?v=bnYIQR2bT
+ FY&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m41
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m42@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240606T140000
+DTEND;TZID=America/Chicago:20240606T150000
+SUMMARY:Tournament: Toasty FC vs. London HS Black [7-2 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2024 Summer - 3v3 Live\nType: Tournament\nPlayer of the
+  Match: Clay Pendleton\nHighlights: https://www.youtube.com/watch?v=9uD6tW
+ Kdk1g&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m
+ 42
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m43@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240606T150000
+DTEND;TZID=America/Chicago:20240606T160000
+SUMMARY:Tournament: Toasty FC vs. GoLightly FC [10-4 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2024 Summer - 3v3 Live\nType: Tournament\nPlayer of the
+  Match: Zac Lechler\nNotes: 6.59 - 15.01 - 17.25 -  23.13 -\nHighlights: h
+ ttps://www.youtube.com/watch?v=XI7R2zN6KD8&ab_channel=ToastyFC\nMatch Cent
+ er: https://toastyfc.com\nMatch ID: m43
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m44@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20240606T153000
+DTEND;TZID=America/Chicago:20240606T163000
+SUMMARY:Final: Toasty FC vs. GoLightly FC [5-7 L]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2024 Summer - 3v3 Live\nType: Final\nPlayer of the Matc
+ h: Opponent: GLFC - DeWayne\nNotes: 43.57 // 47.19\nHighlights: https://ww
+ w.youtube.com/watch?v=bl1zJl13zuM&&ab_channel=ToastyFC\nMatch Center: http
+ s://toastyfc.com\nMatch ID: m44
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m45@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20241102T170000
+DTEND;TZID=America/Chicago:20241102T180000
+SUMMARY:Toasty FC vs. Halcones KY [3-0 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Niko Jokic\nNotes: Niko 27'\, 35'\; Zac 31' // Cam01 - 43:50 Short\; 
+ 50:50 Short\nHighlights: https://www.youtube.com/watch?v=ZhK2eoOd53g&ab_ch
+ annel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m45
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m46@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20241110T150000
+DTEND;TZID=America/Chicago:20241110T160000
+SUMMARY:Toasty FC vs. Torta FC [4-4 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Torta FC - #14\nHighlights: https://www.youtube.com/watch?v=LQNq-r3qC
+ gc&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m46
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m47@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20241116T190000
+DTEND;TZID=America/Chicago:20241116T200000
+SUMMARY:Toasty FC vs. Tapachula [6-4 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Clay Pendleton\nNotes: Time Delay: 0'\; A. Greer - 9'\; C. Pendleton 
+ - 18'\, 30'\; H. Mendez - 20'\; J. Martin - 24' // #3 - 14'\, 39'\; #11 - 
+ 34'\; #9 - 39'\nHighlights: https://www.youtube.com/watch?v=z4UbctPN0PQ&ab
+ _channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m47
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m48@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20241123T170000
+DTEND;TZID=America/Chicago:20241123T180000
+SUMMARY:Toasty FC vs. Los Chapitos [6-9 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Los Chapitos - #10\nNotes: Dan - 2'\; David - 8'\, 32'\; Zac - 17'\, 
+ 30'\; A. Greer - 40'\; // CHA #11 - 3'\, 33'\; N. Jokic (OG) - 8'\; CHA #1
+ 0 - 14'\, 18'\, 28'\, 29'\; CHA - 34'\, 35'\nHighlights: https://www.youtu
+ be.com/watch?v=VQmoaLRZAVI&ab_channel=ToastyFC\nMatch Center: https://toas
+ tyfc.com\nMatch ID: m48
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m49@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20241207T180000
+DTEND;TZID=America/Chicago:20241207T190000
+SUMMARY:Toasty FC vs. La Bandera [9-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Alim Mirzayev\nNotes: A. Mirzayev - 9'\, 13'\, 36'\, 39'\, 40'\; N. J
+ okic - 29'\, 31'\, 33'\; C. Pendleton - 23' // #4 - 14'\; #8 - 17'\nHighli
+ ghts: https://www.youtube.com/watch?v=I46v6WlMP0U&ab_channel=ToastyFC\nMat
+ ch Center: https://toastyfc.com\nMatch ID: m49
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m50@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20241214T170000
+DTEND;TZID=America/Chicago:20241214T180000
+SUMMARY:Toasty FC vs. Victoria NC [5-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: David Parra\nNotes: Z. Lechler - 19'\; J. Martin - 21'\; H. Mendez - 
+ 23'\; D Parra - 25'\, 26'\; // Vic - 23'\, 29'\; #4 - 32'\;\nHighlights: h
+ ttps://www.youtube.com/watch?v=TmHYT0eGsgw&ab_channel=ToastyFC\nMatch Cent
+ er: https://toastyfc.com\nMatch ID: m50
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m51@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20241221T170000
+DTEND;TZID=America/Chicago:20241221T180000
+SUMMARY:Toasty FC vs. La Mara [4-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Austin Greer\nNotes: A. Greer - 1'\, 24'\; H. Mendez - 10'\; C. House
+  - 27'\; MAR - 25'\; #7 - 30'\;\nHighlights: https://www.youtube.com/watch
+ ?v=bJAFYgMqzfI&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMa
+ tch ID: m51
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m52@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250104T170000
+DTEND;TZID=America/Chicago:20250104T180000
+SUMMARY:Toasty FC vs. ABD Jr [3-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Goran Omerdic\nNotes: A. Greer - 2'\; Z. Lechler - 28'\; H. Mendez - 
+ 36' // #2 - 35'\nHighlights: https://www.youtube.com/watch?v=dihTakQ4g-o&a
+ b_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m52
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m53@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250118T170000
+DTEND;TZID=America/Chicago:20250118T180000
+SUMMARY:Toasty FC vs. FC Piraera [5-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Zac Lechler\nNotes: Z. Lechler - 19'\, 30'\, 36'\; A. Greer -  20'\; 
+ J. Martin -  32' // PIR #17 - 25'\nHighlights: https://www.youtube.com/wat
+ ch?v=UtOXfyh7Ps4&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\n
+ Match ID: m53
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m54@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250125T200000
+DTEND;TZID=America/Chicago:20250125T210000
+SUMMARY:Quarter-Final: Toasty FC vs. Real Sociedad Jr [4-4 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Quarter-Final\nPlayer of
+  the Match: Zac Lechler\nNotes: [3-1 PKs] // Z. Lechler - 5'\, 23'\; H. Me
+ ndez - 28'\; N. Jokic - 35'\; // RSJr #13 - 2'\; RSJr - 17'\; RSJr #3 - 35
+ '\, 39' (PK)\; --- Vid 46.01 Like & Subscribe\nHighlights: https://www.you
+ tube.com/watch?v=ONxUxkJcZCc&ab_channel=ToastyFC\nMatch Center: https://to
+ astyfc.com\nMatch ID: m54
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m55@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250201T180000
+DTEND;TZID=America/Chicago:20250201T190000
+SUMMARY:Semi-Final: Toasty FC vs. ABD Jr [1-8 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2024 Winter - BG Futsal\nType: Semi-Final\nPlayer of th
+ e Match: ABD Jr - #9 Kevin\nNotes: N. Jokic - 27' // ABD Jr #11 - 12'\; AB
+ D Jr #9 - 13'\, 27'\, 29'\; ABD Jr #18 - 19'\, 34'\; ABD Jr #2 - 19'\; ABD
+  Jr #19 - 39'\;\nHighlights: https://www.youtube.com/watch?v=W3BDqbVCW50&a
+ b_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m55
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m56@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250216T163000
+DTEND;TZID=America/Chicago:20250216T173000
+SUMMARY:Toasty FC vs. Bosna [3-8 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: BOS - #13\nNotes: N. Jokic - 12'\, 40'\; H. Mendez - 14'\; // BOS - ?
+ \; #11 - 7'\;  #13 - 16'\, 17'\; #15 - 19'\; #6 - 32'\; #10 - 34'\, 38'\;\
+ nHighlights: https://www.youtube.com/watch?v=MgGtDRmeY-Y&ab_channel=Toasty
+ FC\nMatch Center: https://toastyfc.com\nMatch ID: m56
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m57@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250221T193000
+DTEND;TZID=America/Chicago:20250221T203000
+SUMMARY:Toasty FC vs. Los Chapitos [3-3 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Goran Omerdic\nNotes: Z. Lechler - 3'\; A. Mirzayev - 8'\; A. Greer -
+  20'\; // CHA - 31'\, 32'\; CHA - 39'\;\nHighlights: https://www.youtube.c
+ om/watch?v=Blgo_73AH5w&ab_channel=ToastyFC\nMatch Center: https://toastyfc
+ .com\nMatch ID: m57
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m58@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250228T193000
+DTEND;TZID=America/Chicago:20250228T203000
+SUMMARY:Toasty FC vs. Los Guapos [4-7 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: GUA - #16 & #4\nNotes: C. House - 21'\; N. Jokic - 31'\, 40'\; D. Par
+ ra - 36'\; // D. Parra (OG) - 2'\; GUA #16 - 3'\, 7'\; GUA #10 - 23'\; GUA
+  #4 - 34'\, 39'\; GUA #8 - 35'\;\nHighlights: https://www.youtube.com/watc
+ h?v=X46wYFytNe0&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nM
+ atch ID: m58
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m59@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250308T173000
+DTEND;TZID=America/Chicago:20250308T183000
+SUMMARY:Toasty FC vs. ABD Jr [4-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: ABD Jr - #9 Kevin\nNotes: A. Greer - 6'\, 34'\; Z. Lechler - 38'\; D.
+  Parra - 11'\; // ABD Jr #8 - 12'\, 35'\; ABD Jr #11 - 14'\; A. Greer (OG)
+  - 15'\; ABD Jr #9 - 16'\, 20'\;\nHighlights: https://www.youtube.com/watc
+ h?v=9d_alehl2TI&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nM
+ atch ID: m59
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m60@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250315T180000
+DTEND;TZID=America/Chicago:20250315T190000
+SUMMARY:Toasty FC vs. ABD [3-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: ABD - #16 A. Cano\nNotes: C. Pendleton - 15'\; Z. Lechler - 27'\, 28'
+ \; // # E. Velic - 4'\, 34'\; #E. Cano - 19'\, 39'\; #A. Cano - 20'\, 33'\
+ ;\nHighlights: https://www.youtube.com/watch?v=xmN3EsLGyOk&ab_channel=Toas
+ tyFC\nMatch Center: https://toastyfc.com\nMatch ID: m60
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m61@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250322T180000
+DTEND;TZID=America/Chicago:20250322T190000
+SUMMARY:Toasty FC vs. Los Chapitos [6-5 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Spring - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Austin Greer\nNotes: Toasty FC Awarded 1 goal for late start // J. Ma
+ rtin - 10'\; A. Greer - 18'\, 19'\; N. Jokic - 26'\; C. Pendleton - 39' //
+  CHA - 12'\, 20'\; CHA - 19'\, 36'\; #21 - 38'\nHighlights: https://www.yo
+ utube.com/watch?v=_CvXYzw_3Yk&ab_channel=ToastyFC\nMatch Center: https://t
+ oastyfc.com\nMatch ID: m61
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m62@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250329T180000
+DTEND;TZID=America/Chicago:20250329T190000
+SUMMARY:Quarter-Final: Toasty FC vs. ABD Jr [5-5 D]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Spring - BG Futsal\nType: Quarter-Final\nPlayer of
+  the Match: ABD Jr - #9 Kevin\nNotes: D. Parra - 10'\, 14'\, 21'\; H. Mend
+ ez - 14'\; A. Ray - 29' // ABD Jr #9 - 3'\, 5'\, 18'\; ABD Jr #10 - 15'\; 
+ ABD Jr #11 - 16'\nHighlights: https://www.youtube.com/watch?v=RM07_j2WdgM&
+ ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m62
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m64@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250719T110000
+DTEND;TZID=America/Chicago:20250719T120000
+SUMMARY:Tournament: Toasty FC vs. London FC [6-4 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2025 Summer - 3v3 Live\nType: Tournament\nMatch Center:
+  https://toastyfc.com\nMatch ID: m64
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m65@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250719T120000
+DTEND;TZID=America/Chicago:20250719T130000
+SUMMARY:Tournament: Toasty FC vs. Chop Goons [11-8 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2025 Summer - 3v3 Live\nType: Tournament\nMatch Center:
+  https://toastyfc.com\nMatch ID: m65
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m66@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250719T130000
+DTEND;TZID=America/Chicago:20250719T140000
+SUMMARY:Tournament: Toasty FC vs. Golightly FC [7-2 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2025 Summer - 3v3 Live\nType: Tournament\nMatch Center:
+  https://toastyfc.com\nMatch ID: m66
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m67@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250719T140000
+DTEND;TZID=America/Chicago:20250719T150000
+SUMMARY:Semi-Final: Toasty FC vs. London FC [7-6 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2025 Summer - 3v3 Live\nType: Semi-Final\nMatch Center:
+  https://toastyfc.com\nMatch ID: m67
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m63@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20250719T090000
+DTEND;TZID=America/Chicago:20250719T100000
+SUMMARY:Tournament: Toasty FC vs. Fuego Net Busters [8-2 W]
+LOCATION:Lovers Lane Soccer Complex
+DESCRIPTION:Season: 2025 Summer - 3v3 Live\nType: Tournament\nMatch Center:
+  https://toastyfc.com\nMatch ID: m63
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m68@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20251102T150000
+DTEND;TZID=America/Chicago:20251102T160000
+SUMMARY:Toasty FC vs. I Load [1-8 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #0
+ 00000\nPlayer of the Match: ILD - Aid\nNotes: *Austin & Zac played goalie 
+ // D. Williams - 36' // KB - 7'\; Musa - 10'\; Aid - 11'\, 23'\, 25'\, 27'
+ \; Kiki - 17'\; Fuji - 38'\nHighlights: https://www.youtube.com/watch?v=nL
+ iPJuUNMRk&ab_channel=ToastyFC\nMatch Center: https://toastyfc.com\nMatch I
+ D: m68
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m69@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20251109T170000
+DTEND;TZID=America/Chicago:20251109T180000
+SUMMARY:Toasty FC vs. Real Sociedad [8-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nPlayer of the Ma
+ tch: Gilio Aviles\nNotes: *Austin out with COVID - no film\nMatch Center: 
+ https://toastyfc.com\nMatch ID: m69
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m70@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20251116T150000
+DTEND;TZID=America/Chicago:20251116T160000
+SUMMARY:Toasty FC vs. Caracoles [3-5 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #a
+ 3a089\nPlayer of the Match: CAR - #26\nNotes: D. Parra - 17'\; D. Williams
+  - 22'\; G. Aviles - 26' // #26 - 15'\, 28'\; #8 - 18'\; #10 - 35'\; #7 - 
+ 39'\;\nHighlights: https://www.youtube.com/watch?v=83-C0uREo2s&ab_channel=
+ ToastyFC\nMatch Center: https://toastyfc.com\nMatch ID: m70
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m71@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20251123T180000
+DTEND;TZID=America/Chicago:20251123T190000
+SUMMARY:Toasty FC vs. Vette City [3-2 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #d
+ 3d3d3\nPlayer of the Match: David Parra\nNotes: D. Williams - 4'\; Z. Lech
+ ler - 25'\; D. Parra - 39' // VET #8 - 11'\; VET #4 - 26'\;\nHighlights: h
+ ttps://www.youtube.com/watch?v=pv2vOESCtHI&ab_channel=ToastyFC\nMatch Cent
+ er: https://toastyfc.com\nMatch ID: m71
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m72@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20251207T140000
+DTEND;TZID=America/Chicago:20251207T150000
+SUMMARY:Toasty FC vs. ABD [4-11 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #0
+ 63970\nPlayer of the Match: ABD - #15 Tonya\nNotes: [35.21 --> 35.29 AJ] A
+ BD - 0' *Late Start Goal\; D. Parra - 19'\; N. Jokic - 23'\; D. Williams -
+  28' // ABD #18 - 5'\, 26'\, 31'\; ABD #19 - 8'\; ABD #22 - 20'\, 24'\; AB
+ D #11 - 26'\, 34'\; ABD #15 - 32'\, 34'\, 38'\;\nHighlights: https://www.y
+ outube.com/watch?v=by7hxmBUyLQ&ab_channel=ToastyFC\nMatch Center: https://
+ toastyfc.com\nMatch ID: m72
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m73@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20251213T200000
+DTEND;TZID=America/Chicago:20251213T210000
+SUMMARY:Toasty FC vs. Armadillos FC [13-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #2
+ d61b4\nNotes: *Austin out - no film\nMatch Center: https://toastyfc.com\nM
+ atch ID: m73
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m74@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20251221T130000
+DTEND;TZID=America/Chicago:20251221T140000
+SUMMARY:Toasty FC vs. FK Han [8-9 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #E
+ EE2C8\nPlayer of the Match: FK Han - #11\nNotes: N. Jokic - 6'\; D. Aviles
+  - 7'\, 16'\, 18'\; G. Aviles - 15'\, 18'\, 21'\; Z. Lechler - 36'\; // HA
+ N #7 - 7'\, 30'\, 34'\; HAN #11 - 9'\, 12'\, 17'\, 19'\, 31'\, 36'\;\nHigh
+ lights: https://www.youtube.com/watch?v=whTdL7gJbWQ&ab_channel=ToastyFC\nM
+ atch Center: https://toastyfc.com\nMatch ID: m74
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m75@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260110T170000
+DTEND;TZID=America/Chicago:20260110T180000
+SUMMARY:Toasty FC vs. Bosna [3-11 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #2
+ 87a55\nPlayer of the Match: BOS - #10\nNotes: D. Williams - 5'\; E. Sinano
+ vic - 30'\; A. Greer - 37'\; // BOS #5 - 2'\; BOS #15 - 9'\; BOS #9 - 13'\
+ , 38'\, 39'\; BOS #10 - 15'\, 15'\, 28'\, 35'\; BOS #8 - 20'\, 40'\;\nHigh
+ lights: https://www.youtube.com/watch?v=dFwyX5oa1-o&ab_channel=ToastyFC\nM
+ atch Center: https://toastyfc.com\nMatch ID: m75
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m76@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260111T130000
+DTEND;TZID=America/Chicago:20260111T140000
+SUMMARY:Toasty FC vs. MH Guapos [4-7 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Season\nOpponent Kit: #D
+ 22B2B\nPlayer of the Match: GUA - ? (x4 Goals)\nNotes: TOA - 0' *Late Star
+ t Goal\; N. Jokic - 10'\; A. Greer - 22'\; Z. Lechler - 40'\; // GUA - 14'
+ \, 35'\, 36'\, 38'\; GUA - 20'\; GUA #5 - 25'\; GUA #27 - 34'\;\nHighlight
+ s: https://www.youtube.com/watch?v=LX12clAAf-w&ab_channel=ToastyFC\nMatch 
+ Center: https://toastyfc.com\nMatch ID: m76
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m77@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260208T160000
+DTEND;TZID=America/Chicago:20260208T170000
+SUMMARY:Quarter-Final: Toasty FC vs. Bosna [0-2 L(F)]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2025 Winter - BG Futsal\nType: Quarter-Final\nOpponent 
+ Kit: #287a55\nNotes: *Forfeit - no film\nMatch Center: https://toastyfc.co
+ m\nMatch ID: m77
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m78@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260222T170000
+DTEND;TZID=America/Chicago:20260222T180000
+SUMMARY:Toasty FC vs. Boca Seniors [4-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Spring - BG Futsal\nType: Season\nOpponent Kit: #0
+ 0008B\nNotes: Lechler - 33'\; Jokic - 34'\; Greer - 37'\; Parra - 40'\; //
+  BOC - 9'\; BOC - 18'\; BOC #19 - 26'\;\nHighlights: https://www.youtube.c
+ om/watch?v=07QPK_TFv0g\nMatch Center: https://toastyfc.com\nMatch ID: m78
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m79@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260228T190000
+DTEND;TZID=America/Chicago:20260228T200000
+SUMMARY:Toasty FC vs. RPG FC [2-9 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Spring - BG Futsal\nType: Season\nOpponent Kit: #1
+ 3265C\nNotes: Bowers - 6'\; A. Golubović - 33'\; // RPG - 8'\, 23'\, 28'\
+ ; RPG - 14'\; RPG - 25'\, 32'\; RPG - 26'\; RPG - 31'\; RPG - 39'\;\nHighl
+ ights: https://www.youtube.com/watch?v=dQ9IZPcNHqs\nMatch Center: https://
+ toastyfc.com\nMatch ID: m79
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m80@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260307T203000
+DTEND;TZID=America/Chicago:20260307T213000
+SUMMARY:Toasty FC vs. Armadillos FC [9-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Spring - BG Futsal\nType: Season\nOpponent Kit: #2
+ d61b4\nPlayer of the Match: David Parra\nNotes: D. Parra - 3'\, 11'\; A. G
+ reer - 16'\; E. Bowers - 20'\; P. Hines - 30'\, 32'\; Z. Lechler - 35'\; N
+ . Jokic - 39'\; ARM #20 - 40' (OG)\; // ARM #7 - 3'\; ARM - 21'\; ARM #5 -
+  31'\;\nHighlights: https://youtu.be/_8VP59WhhsI\nMatch Center: https://to
+ astyfc.com\nMatch ID: m80
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m81@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260314T213000
+DTEND;TZID=America/Chicago:20260314T223000
+SUMMARY:Toasty FC vs. Venezuela FC [6-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Spring - BG Futsal\nType: Season\nOpponent Kit: #D
+ C052D\nMatch Center: https://toastyfc.com\nMatch ID: m81
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m82@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260322T180000
+DTEND;TZID=America/Chicago:20260322T190000
+SUMMARY:Toasty FC vs. Classico FC [5-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Spring - BG Futsal\nType: Season\nOpponent Kit: #0
+ 00000\nMatch Center: https://toastyfc.com\nMatch ID: m82
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m83@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260329T150000
+DTEND;TZID=America/Chicago:20260329T160000
+SUMMARY:Toasty FC vs. Bayern Munich [5-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Spring - BG Futsal\nType: Season\nOpponent Kit: #b
+ bb19e\nMatch Center: https://toastyfc.com\nMatch ID: m83
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m84@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260611T200000
+DTEND;TZID=America/Chicago:20260611T210000
+SUMMARY:Toasty FC vs. Almost Athletic FC [4-4 D]
+LOCATION:Lovers Lane Soccer Complex - #2B
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Season\nOpponent Kit: #0
+ 00000\nMatch Center: https://toastyfc.com\nMatch ID: m84
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m85@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260618T200000
+DTEND;TZID=America/Chicago:20260618T210000
+SUMMARY:Toasty FC vs. Hernandez [6-3 W]
+LOCATION:Lovers Lane Soccer Complex - #2B
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Season\nOpponent Kit: #0
+ 0008B\nMatch Center: https://toastyfc.com\nMatch ID: m85
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m86@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260625T213000
+DTEND;TZID=America/Chicago:20260625T223000
+SUMMARY:Toasty FC vs. Mexico [3-2 W]
+LOCATION:Lovers Lane Soccer Complex - #2A
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Season\nOpponent Kit: #0
+ 00000\nMatch Center: https://toastyfc.com\nMatch ID: m86
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m87@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260702T190000
+DTEND;TZID=America/Chicago:20260702T200000
+SUMMARY:Toasty FC vs. Bukele [10-4 W]
+LOCATION:Lovers Lane Soccer Complex - #7
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Season\nOpponent Kit: #0
+ 00000\nMatch Center: https://toastyfc.com\nMatch ID: m87
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m88@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260709T200000
+DTEND;TZID=America/Chicago:20260709T210000
+SUMMARY:Toasty FC vs. Rodriguez [2-3 L]
+LOCATION:Lovers Lane Soccer Complex - #2A
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Season\nOpponent Kit: #0
+ 0B2A9\nMatch Center: https://toastyfc.com\nMatch ID: m88
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m89@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260716T190000
+DTEND;TZID=America/Chicago:20260716T200000
+SUMMARY:Toasty FC vs. El Maz [4-6 L]
+LOCATION:Lovers Lane Soccer Complex - #7
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Season\nOpponent Kit: #0
+ 00000\nMatch Center: https://toastyfc.com\nMatch ID: m89
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m90@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260723T203000
+DTEND;TZID=America/Chicago:20260723T213000
+SUMMARY:Semi-Final: Toasty FC vs. Rodriguez [2-8 L]
+LOCATION:Lovers Lane Soccer Complex - #2A
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Semi-Final\nOpponent Kit
+ : #00B2A9\nMatch Center: https://toastyfc.com\nMatch ID: m90
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m91@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20260730T193000
+DTEND;TZID=America/Chicago:20260730T203000
+SUMMARY:Consolation: Toasty FC vs. El Maz [7-6 W]
+LOCATION:Lovers Lane Soccer Complex - #2A
+DESCRIPTION:Season: 2026 Summer - SKY Co-ed\nType: Consolation\nOpponent Ki
+ t: #000000\nMatch Center: https://toastyfc.com\nMatch ID: m91
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m92@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20261108T190000
+DTEND;TZID=America/Chicago:20261108T200000
+SUMMARY:Toasty FC vs. Vette City [3-4 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Winter - BG Futsal\nType: Season\nOpponent Kit: #0
+ 00000\nMatch Center: https://toastyfc.com\nMatch ID: m92
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m93@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20261115T140000
+DTEND;TZID=America/Chicago:20261115T150000
+SUMMARY:Toasty FC vs. Bukele FC [3-5 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Winter - BG Futsal\nType: Season\nOpponent Kit: #0
+ B1C46\nMatch Center: https://toastyfc.com\nMatch ID: m93
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m94@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20261121T170000
+DTEND;TZID=America/Chicago:20261121T180000
+SUMMARY:Toasty FC vs. Deportivo el Loco [5-3 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Winter - BG Futsal\nType: Season\nMatch Center: ht
+ tps://toastyfc.com\nMatch ID: m94
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m95@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20261206T170000
+DTEND;TZID=America/Chicago:20261206T180000
+SUMMARY:Toasty FC vs. RPG FC [5-6 L]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Winter - BG Futsal\nType: Season\nOpponent Kit: #a
+ e0000\nMatch Center: https://toastyfc.com\nMatch ID: m95
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m96@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20261213T150000
+DTEND;TZID=America/Chicago:20261213T160000
+SUMMARY:Toasty FC vs. Royal FC [11-1 W]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Winter - BG Futsal\nType: Season\nOpponent Kit: #0
+ 00000\nMatch Center: https://toastyfc.com\nMatch ID: m96
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:toastyfc-match-m97@toastyfc.com
+DTSTAMP:20261223T145229Z
+DTSTART;TZID=America/Chicago:20261220T140000
+DTEND;TZID=America/Chicago:20261220T150000
+SUMMARY:Toasty FC vs. Armadillos FC [2-0 W(F)]
+LOCATION:F.O. Moxley Community Center\, 225 E 3rd Ave\, Bowling Green\, KY 
+ 42101\, USA
+DESCRIPTION:Season: 2026 Winter - BG Futsal\nType: Season\nNotes: *Forfeit 
+ - no film\nMatch Center: https://toastyfc.com\nMatch ID: m97
+URL:https://toastyfc.com
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
