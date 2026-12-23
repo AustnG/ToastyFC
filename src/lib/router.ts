@@ -18,6 +18,9 @@ declare global {
   }
 }
 
+const ROUTE_EVENT = 'toasty:navigate';
+let currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+
 export function parseRoute(pathname: string): RouteMatch {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const parts = clean.split('/').filter(Boolean);
@@ -59,19 +62,35 @@ export function trackEvent(eventName: string, params?: Record<string, string | n
 }
 
 export function navigate(to: string) {
-  if (window.location.pathname === to) return;
-  window.history.pushState({}, '', to);
-  window.dispatchEvent(new PopStateEvent('popstate'));
+  if (currentPath === to) return;
+  currentPath = to;
+  try {
+    window.history.pushState({}, '', to);
+  } catch {
+    // Fallback cleanly in sandboxed preview environments
+  }
+  window.dispatchEvent(new CustomEvent(ROUTE_EVENT, { detail: to }));
   window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
 }
 
 export function useRouter() {
-  const [pathname, setPathname] = useState<string>(() => window.location.pathname);
+  const [pathname, setPathname] = useState<string>(() => currentPath);
 
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname);
+    const onPopState = () => {
+      currentPath = window.location.pathname;
+      setPathname(currentPath);
+    };
+    const onCustomNav = (e: Event) => {
+      const next = (e as CustomEvent<string>).detail || window.location.pathname;
+      setPathname(next);
+    };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener(ROUTE_EVENT, onCustomNav);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener(ROUTE_EVENT, onCustomNav);
+    };
   }, []);
 
   return {
