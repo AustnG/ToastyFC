@@ -6,64 +6,110 @@
   --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Toasty FC Matchday Editorial Palette */
-  --color-toasty-canvas: #faf9f6;
-  --color-toasty-surface: #ffffff;
-  --color-toasty-subtle: #f3f1ec;
-  --color-toasty-border: #e5e2db;
-
-  --color-toasty-obsidian: #0d0d0f;
-  --color-toasty-obsidian-card: #16161a;
-  --color-toasty-obsidian-border: #26262c;
+  /* Official Toasty FC Matchday Broadcast Palette */
+  --color-toasty-obsidian: #0b0b0e;
+  --color-toasty-surface: #15151a;
+  --color-toasty-elevated: #1c1c23;
+  --color-toasty-border: #26262f;
+  --color-toasty-border-strong: #343440;
 
   --color-toasty-tan: #cabba2;
-  --color-toasty-tan-hover: #d8cbb6;
-  --color-toasty-tan-light: #efe8dc;
-  --color-toasty-tan-dark: #7a674a;
+  --color-toasty-tan-bright: #dfd4c2;
+  --color-toasty-tan-muted: #9a8b73;
 
   --color-toasty-red: #aa0000;
-  --color-toasty-red-bright: #c81010;
-  --color-toasty-red-hover: #8f0000;
+  --color-toasty-red-hover: #c41212;
+  --color-toasty-red-soft: #aa000033;
 
-  /* Legacy alias tokens preserved for compatibility */
-  --color-toasty-dark: #0d0d0f;
-  --color-toasty-dark-card: #16161a;
-  --color-toasty-dark-border: #26262c;
-  --color-toasty-cream: #faf9f6;
-  --color-toasty-cream-card: #f3f1ec;
+  --color-toasty-white: #ffffff;
+  --color-toasty-ink: #f4f4f6;
+  --color-toasty-muted: #9898a6;
 }
 
 :root {
-  --bg-canvas: #faf9f6;
-  --surface-card: #ffffff;
-  --surface-obsidian: #0d0d0f;
-  --accent-crimson: #aa0000;
-  --accent-tan: #cabba2;
+  color-scheme: dark;
+  --bg-obsidian: #0b0b0e;
+  --bg-surface: #15151a;
+  --brand-tan: #cabba2;
+  --brand-red: #aa0000;
 }
 
 @layer base {
   html {
-    background-color: var(--bg-canvas);
-    color: #111113;
+    background-color: var(--bg-obsidian);
+    color: #f4f4f6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: #f4f4f6;
+    min-height: 100dvh;
   }
 
   h1, h2, h3 {
     text-wrap: balance;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #cabba2;
+    outline-offset: 2px;
+  }
 }
 
-/* Tabular figures helper for scores, stats, and dates */
+/* Broadcast card depth & subtle stadium lighting */
+.broadcast-hero {
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 15%, rgba(202, 187, 162, 0.12), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 12% 85%, rgba(170, 0, 0, 0.16), transparent 62%),
+    linear-gradient(180deg, #131318 0%, #0b0b0e 100%);
+}
+
+.broadcast-card {
+  background-color: #15151a;
+  border: 1px solid #26262f;
+}
+
+/* Tabular figures for scores, clocks, and stat tables */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle motion budget (<= 200ms, compositor-only) */
+/* Accessible scrollable table container (Modern Web Guidance) */
+.table-scroll-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-scroll-region thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: #15151a;
+}
+
+/* Native dialog scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(5, 5, 8, 0.82);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -72,30 +118,32 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-fade-in {
     animation: none;
   }
 }
 
-/* Clean minimal scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0b0b0e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(17, 17, 19, 0.16);
+  background: #2c2c36;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(17, 17, 19, 0.32);
+  background: #cabba2;
 }
