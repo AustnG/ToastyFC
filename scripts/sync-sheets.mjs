@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
  * Syncs Toasty FC Database (Google Sheets) -> public/data/toasty-data.json
+ * and generates the universal calendar feed -> public/schedule.ics
+ * (Apple Calendar, Microsoft Outlook, and Google Calendar compatible).
  *
  * Authentication modes (checked in order):
  *   1. GOOGLE_SERVICE_ACCOUNT_JSON env var (recommended for GitHub Actions & private sheets)
@@ -8,8 +10,9 @@
  *   3. Existing committed snapshot fallback (if SKIP_IF_NO_CREDS=1 and snapshot exists)
  *
  * Privacy guarantee:
- *   Uses strict field allowlists. Financial fields (perPlayerFee, teamFee, amountPaid)
- *   and raw dateOfBirth are NEVER written to public/data/toasty-data.json.
+ *   Uses strict field allowlists. Financial fields (perPlayerFee, teamFee, amountPaid,
+ *   feeDue, feePaid, paidDate, paymentMethod, paymentNotes), internal sync IDs
+ *   (bgFutsalMatchId, calendarEventId), and raw dateOfBirth are NEVER written to public output.
  */
 
 import crypto from 'node:crypto';
@@ -25,6 +28,8 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const SPREADSHEET_ID =
   process.env.TOASTY_SPREADSHEET_ID || '1194eXv6isWkB-UYZejnki6I3J25FguxVMJZS26PgdeM';
 const OUTPUT_PATH = path.resolve(ROOT_DIR, 'public/data/toasty-data.json');
+const ICS_OUTPUT_PATH = path.resolve(ROOT_DIR, 'public/schedule.ics');
+const CALENDAR_TIMEZONE = 'America/Chicago';
 
 const TABS = [
   'Players',
@@ -545,6 +550,240 @@ function buildPublicDataset(rawTabs) {
   };
 }
 
+const FORBIDDEN_PUBLIC_KEYS = [
+  '"perPlayerFee"',
+  '"teamFee"',
+  '"amountPaid"',
+  '"dateOfBirth"',
+  '"feeDue"',
+  '"feePaid"',
+  '"paidDate"',
+  '"paymentMethod"',
+  '"paymentNotes"',
+  '"bgFutsalMatchId"',
+  '"calendarEventId"',
+];
+
+function escapeIcsText(val) {
+  return String(val ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+function foldIcsLine(line) {
+  const bytes = Buffer.from(line, 'utf8');
+  if (bytes.length <= 75) return line;
+  const parts = [];
+  let current = '';
+  let currentBytes = 0;
+  for (const ch of line) {
+    const chBytes = Buffer.byteLength(ch, 'utf8');
+    const limit = parts.length === 0 ? 75 : 74;
+    if (currentBytes + chBytes > limit && current.length > 0) {
+      parts.push(current);
+      current = ch;
+      currentBytes = chBytes;
+    } else {
+      current += ch;
+      currentBytes += chBytes;
+    }
+  }
+  if (current.length > 0) parts.push(current);
+  return parts.join('\r\n ');
+}
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function parseYmd(dateStr) {
+  const clean = normalizeDate(dateStr);
+  const m = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  return { year, month, day };
+}
+
+function parseMatchTime(timeStr) {
+  if (!timeStr) return null;
+  const s = String(timeStr).trim().toUpperCase();
+  if (!s || s === 'TBD' || s === 'TBA') return null;
+  const m12 = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)$/);
+  if (m12) {
+    let h = Number(m12[1]);
+    const min = Number(m12[2]);
+    if (m12[3] === 'PM' && h < 12) h += 12;
+    if (m12[3] === 'AM' && h === 12) h = 0;
+    return { hour: h, minute: min };
+  }
+  const m24 = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (m24) {
+    const h = Number(m24[1]);
+    const min = Number(m24[2]);
+    if (h >= 0 && h <= 23 && min >= 0 && min <= 59) {
+      return { hour: h, minute: min };
+    }
+  }
+  return null;
+}
+
+function addDaysYmd(ymd, days) {
+  const d = new Date(Date.UTC(ymd.year, ymd.month - 1, ymd.day + days));
+  return {
+    year: d.getUTCFullYear(),
+    month: d.getUTCMonth() + 1,
+    day: d.getUTCDate(),
+  };
+}
+
+function addMinutesLocal(ymd, time, deltaMinutes) {
+  const totalMin = time.hour * 60 + time.minute + deltaMinutes;
+  const dayOffset = Math.floor(totalMin / 1440);
+  const remMin = ((totalMin % 1440) + 1440) % 1440;
+  const nextYmd = dayOffset === 0 ? ymd : addDaysYmd(ymd, dayOffset);
+  return {
+    ymd: nextYmd,
+    hour: Math.floor(remMin / 60),
+    minute: remMin % 60,
+  };
+}
+
+function formatCalendarLocation(location) {
+  const loc = cleanString(location);
+  if (!loc) return '';
+  if (/^F\.?O\.?\s*Moxley Community Center$/i.test(loc)) {
+    return 'F.O. Moxley Community Center, 225 E 3rd Ave, Bowling Green, KY 42101, USA';
+  }
+  return loc;
+}
+
+function formatCalendarTitle(match, hasTime) {
+  const opponent = cleanString(match.opponent) || 'TBD';
+  const type = cleanString(match.type);
+  const isSpecialRound = type && type.toLowerCase() !== 'season' && type.toLowerCase() !== 'regular';
+  const base = isSpecialRound ? `${type}: Toasty FC vs. ${opponent}` : `Toasty FC vs. ${opponent}`;
+
+  const hasScore = match.toastyScore !== undefined && match.opponentScore !== undefined;
+  const isCompleted = match.status === 'Completed' || hasScore;
+  if (isCompleted && hasScore) {
+    const ts = Number(match.toastyScore);
+    const os = Number(match.opponentScore);
+    const outcome = ts > os ? 'W' : ts < os ? 'L' : 'D';
+    const isForfeit =
+      String(match.statsStatus || '').toLowerCase() === 'forfeit' ||
+      /forfeit/i.test(String(match.summary || '')) ||
+      /forfeit/i.test(String(match.notes || ''));
+    const tag = isForfeit ? `${outcome}(F)` : outcome;
+    return `${base} [${ts}-${os} ${tag}]`;
+  }
+
+  return hasTime ? base : `${base} (TBD)`;
+}
+
+function buildIcsFeed(matches, generatedAtIso) {
+  const dtstamp = generatedAtIso
+    .replace(/[-:]/g, '')
+    .replace(/\.\d{3}Z$/, 'Z');
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Toasty FC//Match Schedule//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Toasty FC',
+    foldIcsLine('X-WR-CALDESC:Official Toasty FC match schedule and final scores (toastyfc.com)'),
+    `X-WR-TIMEZONE:${CALENDAR_TIMEZONE}`,
+    'REFRESH-INTERVAL;VALUE=DURATION:PT1H',
+    'X-PUBLISHED-TTL:PT1H',
+    'BEGIN:VTIMEZONE',
+    `TZID:${CALENDAR_TIMEZONE}`,
+    'X-LIC-LOCATION:America/Chicago',
+    'BEGIN:DAYLIGHT',
+    'TZOFFSETFROM:-0600',
+    'TZOFFSETTO:-0500',
+    'TZNAME:CDT',
+    'DTSTART:19700308T020000',
+    'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU',
+    'END:DAYLIGHT',
+    'BEGIN:STANDARD',
+    'TZOFFSETFROM:-0500',
+    'TZOFFSETTO:-0600',
+    'TZNAME:CST',
+    'DTSTART:19701101T020000',
+    'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU',
+    'END:STANDARD',
+    'END:VTIMEZONE',
+  ];
+
+  const sorted = [...matches].sort((a, b) => {
+    const da = `${a.date || ''} ${a.time || ''}`;
+    const db = `${b.date || ''} ${b.time || ''}`;
+    return da.localeCompare(db);
+  });
+
+  for (const match of sorted) {
+    const ymd = parseYmd(match.date);
+    if (!ymd) continue;
+    const parsedTime = parseMatchTime(match.time);
+    const title = formatCalendarTitle(match, Boolean(parsedTime));
+    const location = formatCalendarLocation(match.location);
+
+    const descParts = [];
+    if (match.seasonName) descParts.push(`Season: ${match.seasonName}`);
+    if (match.type) descParts.push(`Type: ${match.type}`);
+    if (match.opponentColor) descParts.push(`Opponent Kit: ${match.opponentColor}`);
+    if (match.playerOfTheMatch) descParts.push(`Player of the Match: ${match.playerOfTheMatch}`);
+    if (match.summary) descParts.push(`Notes: ${match.summary}`);
+    if (match.youtubeUrl) descParts.push(`Highlights: ${match.youtubeUrl}`);
+    descParts.push('Match Center: https://toastyfc.com');
+    descParts.push(`Match ID: ${match.id}`);
+
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:toastyfc-match-${match.id}@toastyfc.com`);
+    lines.push(`DTSTAMP:${dtstamp}`);
+
+    if (parsedTime) {
+      const startLocal = `${ymd.year}${pad2(ymd.month)}${pad2(ymd.day)}T${pad2(parsedTime.hour)}${pad2(parsedTime.minute)}00`;
+      const end = addMinutesLocal(ymd, parsedTime, 60);
+      const endLocal = `${end.ymd.year}${pad2(end.ymd.month)}${pad2(end.ymd.day)}T${pad2(end.hour)}${pad2(end.minute)}00`;
+      lines.push(`DTSTART;TZID=${CALENDAR_TIMEZONE}:${startLocal}`);
+      lines.push(`DTEND;TZID=${CALENDAR_TIMEZONE}:${endLocal}`);
+    } else {
+      const startDate = `${ymd.year}${pad2(ymd.month)}${pad2(ymd.day)}`;
+      const next = addDaysYmd(ymd, 1);
+      const endDate = `${next.year}${pad2(next.month)}${pad2(next.day)}`;
+      lines.push(`DTSTART;VALUE=DATE:${startDate}`);
+      lines.push(`DTEND;VALUE=DATE:${endDate}`);
+    }
+
+    lines.push(foldIcsLine(`SUMMARY:${escapeIcsText(title)}`));
+    if (location) {
+      lines.push(foldIcsLine(`LOCATION:${escapeIcsText(location)}`));
+    }
+    lines.push(foldIcsLine(`DESCRIPTION:${escapeIcsText(descParts.join('\n'))}`));
+    lines.push('URL:https://toastyfc.com');
+    lines.push('STATUS:CONFIRMED');
+    lines.push('END:VEVENT');
+  }
+
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
+
+function writeIcsFromDataset(dataset) {
+  const icsContent = buildIcsFeed(dataset.matches || [], dataset.generatedAt || new Date().toISOString());
+  const eventCount = (icsContent.match(/^BEGIN:VEVENT$/gm) || []).length;
+  fs.mkdirSync(path.dirname(ICS_OUTPUT_PATH), { recursive: true });
+  fs.writeFileSync(ICS_OUTPUT_PATH, icsContent, 'utf8');
+  console.log(`Wrote ${ICS_OUTPUT_PATH} (${eventCount} scheduled/completed events).`);
+}
+
 async function main() {
   const saJson = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
   const useCli = process.env.USE_GSHEETS_CLI === '1';
@@ -561,6 +800,8 @@ async function main() {
     console.log(
       'GOOGLE_SERVICE_ACCOUNT_JSON not configured yet; using committed public/data/toasty-data.json snapshot.'
     );
+    const existing = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8'));
+    writeIcsFromDataset(existing);
     return;
   } else {
     throw new Error(
@@ -577,7 +818,7 @@ async function main() {
 
   // Final privacy assertion: ensure forbidden private keys never appear in serialized JSON
   const serialized = JSON.stringify(dataset, null, 2);
-  for (const forbidden of ['"perPlayerFee"', '"teamFee"', '"amountPaid"', '"dateOfBirth"']) {
+  for (const forbidden of FORBIDDEN_PUBLIC_KEYS) {
     if (serialized.includes(forbidden)) {
       throw new Error(`Privacy check failed: forbidden key ${forbidden} found in public output!`);
     }
@@ -585,6 +826,7 @@ async function main() {
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, serialized + '\n', 'utf8');
+  writeIcsFromDataset(dataset);
 
   console.log(
     `Wrote ${OUTPUT_PATH}:\n` +
